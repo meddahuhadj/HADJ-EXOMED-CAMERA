@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="HADJ Exosquelette Medical Expert">
+  <meta name="theme-color" content="#B71C1C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HADJ ExoMed">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>HADJ EXOSQUELETTE MEDICAL EXPERT</title>
+  <link rel="manifest" href="manifest.json?v=1776510137">
+  <link rel="icon" href="icon-192.png?v=1776510137">
+
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='22' fill='%23B71C1C'/%3E%3Ctext x='50%25' y='45%25' font-size='45' fill='white' font-weight='900' text-anchor='middle'%3EEXO%3C/text%3E%3Ctext x='50%25' y='75%25' font-size='26' fill='%23EF5350' font-weight='700' text-anchor='middle'%3EMED%3C/text%3E%3C/svg%3E">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+    /* ========== CSS VARIABLES — DARK (default) ========== */
+    :root {
+      --bg: linear-gradient(160deg,#150505 0%,#2a0a0a 40%,#5a1515 100%);
+      --bg-solid: #1a0505;
+      --surface: rgba(21,5,5,.6);
+      --surface-border: rgba(211,47,47,.4);
+      --surface-hover: rgba(239,83,80,.15);
+      --card-bg: rgba(183,28,28,.2);
+      --card-bg-hover: rgba(239,83,80,.15);
+      --card-border: rgba(211,47,47,.4);
+      --card-border-hover: #EF5350;
+      --input-bg: rgba(183,28,28,.2);
+      --input-border: rgba(211,47,47,.4);
+      --accent: #EF5350;
+      --accent-dim: #D32F2F;
+      --accent-bright: #FF8A80;
+      --accent-muted: #EF9A9A;
+      --accent-pale: #FFCDD2;
+      --text-primary: #fce4ec;
+      --text-secondary: #EF9A9A;
+      --text-muted: #8B4040;
+      --text-inverse: #fff;
+      --header-bg: transparent;
+      --logo-bg: linear-gradient(135deg,#B71C1C,#D32F2F,#EF5350);
+      --logo-shadow: 0 3px 14px rgba(183,28,28,.6);
+      --h1-hadj: linear-gradient(to right,#EF9A9A,#FFCDD2);
+      --h1-exo: linear-gradient(to right,#EF5350,#FF8A80,#FF5252);
+      --h1-med: #EF9A9A;
+      --subtitle-color: #8B4040;
+      --status-bg: rgba(183,28,28,.3);
+      --status-border: rgba(211,47,47,.4);
+      --status-dot-inactive: #37474f;
+      --status-dot-active: #EF5350;
+      --status-text-color: #EF9A9A;
+      --tab-bg: rgba(183,28,28,.2);
+      --tab-border: rgba(211,47,47,.3);
+      --tab-text: #EF9A9A;
+      --tab-active-bg: linear-gradient(135deg,#B71C1C,#D32F2F);
+      --tab-active-text: #fff;
+      --tab-active-shadow: 0 2px 8px rgba(183,28,28,.4);
+      --panel-bg: rgba(21,5,5,.6);
+      --panel-backdrop: blur(16px);
+      --panel-border: rgba(211,47,47,.4);
+      --btn-primary-bg: linear-gradient(135deg,#B71C1C,#D32F2F);
+      --btn-primary-shadow: 0 4px 16px rgba(239,83,80,.4);
+      --btn-primary-hover-shadow: 0 6px 20px rgba(239,83,80,.5);
+      --btn-secondary-bg: rgba(183,28,28,.3);
+      --btn-secondary-border: rgba(211,47,47,.5);
+      --btn-secondary-text: #EF9A9A;
+      --btn-secondary-hover-bg: rgba(239,83,80,.3);
+      --check-bg: rgba(183,28,28,.15);
+      --check-border: rgba(211,47,47,.3);
+      --check-hover-bg: rgba(239,83,80,.15);
+      --check-checked-bg: rgba(76,175,80,.15);
+      --check-checked-border: rgba(76,175,80,.5);
+      --check-icon-color: #8B4040;
+      --danger-bg: rgba(244,67,54,.2);
+      --danger-border: #f44336;
+      --danger-text: #f44336;
+      --warning-bg: rgba(255,152,0,.2);
+      --warning-border: #FF9800;
+      --warning-text: #FF9800;
+      --safe-bg: rgba(76,175,80,.2);
+      --safe-border: #4CAF50;
+      --safe-text: #4CAF50;
+      --table-header-bg: rgba(183,28,28,.4);
+      --table-header-text: #EF5350;
+      --table-border: rgba(211,47,47,.2);
+      --table-row-hover: rgba(239,83,80,.05);
+      --table-highlight: #EF5350;
+      --video-border: rgba(211,47,47,.5);
+      --video-border-active: rgba(239,83,80,.8);
+      --video-shadow-active: 0 0 30px rgba(239,83,80,.2),inset 0 0 30px rgba(239,83,80,.05);
+      --video-bg: #150505;
+      --video-overlay-bg: rgba(21,5,5,.85);
+      --video-overlay-text: #8B4040;
+      --visualizer-bg: rgba(183,28,28,.7);
+      --visualizer-speaking: rgba(239,83,80,.9);
+      --visualizer-listening: rgba(211,47,47,.9);
+      --visualizer-listening-shadow: 0 0 20px rgba(211,47,47,.5);
+      --msg-user-bg: linear-gradient(135deg,#B71C1C,#D32F2F);
+      --msg-agent-bg: linear-gradient(135deg,#880E0E,#EF5350);
+      --msg-label: #8B4040;
+      --bubble-copy-bg: rgba(0,0,0,.3);
+      --bubble-copy-hover: rgba(0,0,0,.5);
+      --exo-info-bg: rgba(21,5,5,.5);
+      --exo-info-border: rgba(211,47,47,.4);
+      --toast-bg: rgba(183,28,28,.95);
+      --toast-border: #EF5350;
+      --toast-error-bg: rgba(100,20,20,.95);
+      --toast-error-border: #ef4444;
+      --dialog-bg: linear-gradient(160deg,#150505,#2a0a0a);
+      --dialog-border: #EF5350;
+      --dialog-shadow: 0 20px 60px rgba(0,0,0,.5);
+      --overlay-bg: rgba(0,0,0,.85);
+      --overlay-backdrop: blur(8px);
+      --progress-bg: rgba(183,28,28,.3);
+      --progress-fill: linear-gradient(90deg,#B71C1C,#EF5350,#FF8A80);
+      --stat-bg: rgba(183,28,28,.2);
+      --stat-border: rgba(211,47,47,.3);
+      --stat-value: #EF5350;
+      --stat-label: #8B4040;
+      --patient-card-bg: rgba(239,83,80,.08);
+      --patient-card-border: rgba(211,47,47,.4);
+      --meta-bg: rgba(183,28,28,.3);
+      --scrollbar-thumb: rgba(211,47,47,.5);
+      --transcription-empty: #8B4040;
+      --link-color: #EF5350;
+      --theme-toggle-bg: rgba(183,28,28,.3);
+      --theme-toggle-border: rgba(211,47,47,.5);
+      --theme-toggle-hover: rgba(239,83,80,.3);
+      --theme-toggle-icon: #EF9A9A;
+      --install-btn-bg: linear-gradient(135deg,#EF5350,#D32F2F);
+      --install-btn-shadow: 0 4px 16px rgba(239,83,80,.4);
+      --chip-bg: rgba(183,28,28,.3);
+      --chip-border: rgba(211,47,47,.5);
+      --chip-text: #EF9A9A;
+      --chip-selected-bg: rgba(239,83,80,.3);
+      --chip-selected-border: #EF5350;
+      --tag-bg: rgba(239,83,80,.3);
+      --tag-text: #FF8A80;
+      --action-delete-hover-bg: rgba(239,68,68,.3);
+      --action-delete-hover-border: #ef4444;
+      --action-delete-hover-text: #f87171;
+      --contraindication-color: #f87171;
+    }
+
+    /* ========== CSS VARIABLES — LIGHT ========== */
+    :root.light-mode {
+      --bg: linear-gradient(160deg,#fef2f2 0%,#fde8e8 40%,#fce4e4 100%);
+      --bg-solid: #fef2f2;
+      --surface: rgba(255,255,255,.85);
+      --surface-border: rgba(183,28,28,.2);
+      --surface-hover: rgba(183,28,28,.06);
+      --card-bg: rgba(255,255,255,.8);
+      --card-bg-hover: rgba(183,28,28,.06);
+      --card-border: rgba(183,28,28,.15);
+      --card-border-hover: #D32F2F;
+      --input-bg: rgba(255,255,255,.9);
+      --input-border: rgba(183,28,28,.25);
+      --accent: #B71C1C;
+      --accent-dim: #D32F2F;
+      --accent-bright: #EF5350;
+      --accent-muted: #C62828;
+      --accent-pale: #B71C1C;
+      --text-primary: #2a0a0a;
+      --text-secondary: #6d1515;
+      --text-muted: #9e4a4a;
+      --text-inverse: #fff;
+      --header-bg: rgba(255,255,255,.6);
+      --logo-bg: linear-gradient(135deg,#B71C1C,#D32F2F,#EF5350);
+      --logo-shadow: 0 3px 14px rgba(183,28,28,.3);
+      --h1-hadj: linear-gradient(to right,#B71C1C,#D32F2F);
+      --h1-exo: linear-gradient(to right,#D32F2F,#EF5350,#FF5252);
+      --h1-med: #C62828;
+      --subtitle-color: #9e4a4a;
+      --status-bg: rgba(183,28,28,.1);
+      --status-border: rgba(183,28,28,.2);
+      --status-dot-inactive: #bbb;
+      --status-dot-active: #D32F2F;
+      --status-text-color: #6d1515;
+      --tab-bg: rgba(183,28,28,.08);
+      --tab-border: rgba(183,28,28,.15);
+      --tab-text: #6d1515;
+      --tab-active-bg: linear-gradient(135deg,#B71C1C,#D32F2F);
+      --tab-active-text: #fff;
+      --tab-active-shadow: 0 2px 8px rgba(183,28,28,.2);
+      --panel-bg: rgba(255,255,255,.75);
+      --panel-backdrop: blur(16px);
+      --panel-border: rgba(183,28,28,.15);
+      --btn-primary-bg: linear-gradient(135deg,#B71C1C,#D32F2F);
+      --btn-primary-shadow: 0 4px 16px rgba(183,28,28,.2);
+      --btn-primary-hover-shadow: 0 6px 20px rgba(183,28,28,.3);
+      --btn-secondary-bg: rgba(183,28,28,.08);
+      --btn-secondary-border: rgba(183,28,28,.2);
+      --btn-secondary-text: #6d1515;
+      --btn-secondary-hover-bg: rgba(183,28,28,.12);
+      --check-bg: rgba(183,28,28,.06);
+      --check-border: rgba(183,28,28,.15);
+      --check-hover-bg: rgba(183,28,28,.1);
+      --check-checked-bg: rgba(76,175,80,.1);
+      --check-checked-border: rgba(76,175,80,.4);
+      --check-icon-color: #9e4a4a;
+      --danger-bg: rgba(244,67,54,.12);
+      --danger-border: #f44336;
+      --danger-text: #c62828;
+      --warning-bg: rgba(255,152,0,.12);
+      --warning-border: #FF9800;
+      --warning-text: #e65100;
+      --safe-bg: rgba(76,175,80,.12);
+      --safe-border: #4CAF50;
+      --safe-text: #2e7d32;
+      --table-header-bg: rgba(183,28,28,.12);
+      --table-header-text: #B71C1C;
+      --table-border: rgba(183,28,28,.12);
+      --table-row-hover: rgba(183,28,28,.04);
+      --table-highlight: #B71C1C;
+      --video-border: rgba(183,28,28,.3);
+      --video-border-active: rgba(211,47,47,.6);
+      --video-shadow-active: 0 0 30px rgba(183,28,28,.15),inset 0 0 30px rgba(183,28,28,.03);
+      --video-bg: #f0e0e0;
+      --video-overlay-bg: rgba(254,242,242,.9);
+      --video-overlay-text: #9e4a4a;
+      --visualizer-bg: rgba(183,28,28,.5);
+      --visualizer-speaking: rgba(211,47,47,.8);
+      --visualizer-listening: rgba(183,28,28,.7);
+      --visualizer-listening-shadow: 0 0 20px rgba(183,28,28,.3);
+      --msg-user-bg: linear-gradient(135deg,#B71C1C,#D32F2F);
+      --msg-agent-bg: linear-gradient(135deg,#ef5350,#ff8a80);
+      --msg-label: #9e4a4a;
+      --bubble-copy-bg: rgba(0,0,0,.15);
+      --bubble-copy-hover: rgba(0,0,0,.25);
+      --exo-info-bg: rgba(255,255,255,.6);
+      --exo-info-border: rgba(183,28,28,.15);
+      --toast-bg: rgba(183,28,28,.95);
+      --toast-border: #D32F2F;
+      --toast-error-bg: rgba(183,28,28,.95);
+      --toast-error-border: #ef4444;
+      --dialog-bg: linear-gradient(160deg,#fef2f2,#fde8e8);
+      --dialog-border: #D32F2F;
+      --dialog-shadow: 0 20px 60px rgba(0,0,0,.15);
+      --overlay-bg: rgba(0,0,0,.4);
+      --overlay-backdrop: blur(8px);
+      --progress-bg: rgba(183,28,28,.15);
+      --progress-fill: linear-gradient(90deg,#B71C1C,#D32F2F,#EF5350);
+      --stat-bg: rgba(183,28,28,.08);
+      --stat-border: rgba(183,28,28,.15);
+      --stat-value: #B71C1C;
+      --stat-label: #9e4a4a;
+      --patient-card-bg: rgba(255,255,255,.7);
+      --patient-card-border: rgba(183,28,28,.15);
+      --meta-bg: rgba(183,28,28,.1);
+      --scrollbar-thumb: rgba(183,28,28,.3);
+      --transcription-empty: #9e4a4a;
+      --link-color: #B71C1C;
+      --theme-toggle-bg: rgba(183,28,28,.1);
+      --theme-toggle-border: rgba(183,28,28,.2);
+      --theme-toggle-hover: rgba(183,28,28,.15);
+      --theme-toggle-icon: #6d1515;
+      --install-btn-bg: linear-gradient(135deg,#B71C1C,#D32F2F);
+      --install-btn-shadow: 0 4px 16px rgba(183,28,28,.2);
+      --chip-bg: rgba(183,28,28,.08);
+      --chip-border: rgba(183,28,28,.2);
+      --chip-text: #6d1515;
+      --chip-selected-bg: rgba(183,28,28,.15);
+      --chip-selected-border: #D32F2F;
+      --tag-bg: rgba(183,28,28,.12);
+      --tag-text: #B71C1C;
+      --action-delete-hover-bg: rgba(239,68,68,.1);
+      --action-delete-hover-border: #ef4444;
+      --action-delete-hover-text: #c62828;
+      --contraindication-color: #c62828;
+    }
+
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      background:var(--bg);
+      color:var(--text-primary);
+      min-height:100vh;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      transition: background .4s ease, color .3s ease;
+    }
+    .container{max-width:1200px;margin:0 auto;padding:1rem;min-height:100vh;display:flex;flex-direction:column}
+    header{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:.75rem 0;margin-bottom:.75rem;position:relative;flex-wrap:wrap;gap:.5rem;
+      background:var(--header-bg);
+      border-radius:.75rem;
+      padding-left:.75rem;padding-right:.75rem;
+      backdrop-filter:blur(12px);
+      border:1px solid var(--card-border);
+      transition: background .4s ease, border-color .3s ease;
+    }
+    .logo-container{display:flex;align-items:center;gap:.75rem}
+    .exo-logo{
+      width:56px;height:56px;
+      background:var(--logo-bg);
+      border-radius:12px;display:flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:.8rem;color:#fff;
+      box-shadow:var(--logo-shadow);
+      position:relative;overflow:hidden;
+      transition: box-shadow .3s ease;
+    }
+    .exo-logo::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,.2) 50%,transparent 60%);animation:logo-shine 3s infinite}
+    @keyframes logo-shine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+    h1{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;transition: color .3s ease}
+    h1 .hadj{background:var(--h1-hadj);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    h1 .exo{background:var(--h1-exo);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    h1 .med{color:var(--h1-med);-webkit-text-fill-color:var(--h1-med)}
+    .subtitle{color:var(--subtitle-color);font-size:.65rem;letter-spacing:.03em;transition: color .3s ease}
+    .header-right{display:flex;align-items:center;gap:.75rem}
+    .install-btn{
+      display:none;align-items:center;gap:.4rem;
+      background:var(--install-btn-bg);color:#fff;border:none;border-radius:2rem;
+      padding:.4rem .9rem;font-size:.7rem;font-weight:700;cursor:pointer;
+      transition:all .3s;box-shadow:var(--install-btn-shadow);font-family:inherit
+    }
+    .install-btn.visible{display:flex}
+    .install-btn:hover{transform:translateY(-1px);box-shadow:var(--btn-primary-hover-shadow)}
+    .install-btn svg{width:16px;height:16px}
+
+    /* ========== THEME TOGGLE ========== */
+    .theme-toggle{
+      display:flex;align-items:center;justify-content:center;
+      width:38px;height:38px;
+      background:var(--theme-toggle-bg);
+      border:1px solid var(--theme-toggle-border);
+      border-radius:50%;cursor:pointer;
+      transition:all .3s;color:var(--theme-toggle-icon);
+      font-size:1.1rem;
+    }
+    .theme-toggle:hover{background:var(--theme-toggle-hover);border-color:var(--accent);transform:scale(1.08)}
+    .theme-toggle svg{width:18px;height:18px;transition:transform .4s ease}
+    .theme-toggle:hover svg{transform:rotate(20deg)}
+
+    .status-indicator{
+      display:flex;align-items:center;gap:.6rem;
+      background:var(--status-bg);padding:.4rem .8rem;
+      border-radius:2rem;border:1px solid var(--status-border);
+      transition: all .3s ease;
+    }
+    .status-dot{width:9px;height:9px;border-radius:50%;background:var(--status-dot-inactive);transition:all .3s}
+    .status-dot.active{background:var(--status-dot-active);box-shadow:0 0 10px rgba(239,83,80,.6);animation:pulse 2s infinite}
+    .status-text{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--status-text-color);font-family:monospace;transition:color .3s ease}
+    @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 10px rgba(239,83,80,.6)}50%{opacity:.6;box-shadow:0 0 5px rgba(239,83,80,.3)}}
+    .tools-display{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem;min-height:1.5rem}
+    .tool-card{
+      background:var(--card-bg);border:1px solid var(--card-border);
+      padding:.3rem .6rem;border-radius:2rem;display:flex;align-items:center;gap:.3rem;
+      font-size:.75rem;backdrop-filter:blur(10px);animation:tool-in .3s ease;
+      color:var(--text-primary);transition:all .3s ease;
+    }
+    @keyframes tool-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+    .tool-card.sensor{border-color:var(--accent)}
+    .tool-card.component{background:var(--card-bg-hover);border-color:var(--accent)}
+    .tool-card.calculator{background:var(--card-bg-hover);border-color:var(--accent-bright)}
+    .tool-card.protocol{background:var(--card-bg-hover);border-color:var(--accent-pale)}
+    .tool-close{margin-left:.2rem;cursor:pointer;color:var(--text-muted);transition:color .2s;font-size:.9rem;line-height:1}
+    .tool-close:hover{color:#ef4444}
+
+    /* ========== NAVIGATION TABS ========== */
+    .nav-tabs{display:flex;gap:.3rem;margin-bottom:.75rem;overflow-x:auto;padding-bottom:.25rem;-webkit-overflow-scrolling:touch}
+    .nav-tab{
+      background:var(--tab-bg);border:1px solid var(--tab-border);color:var(--tab-text);
+      border-radius:2rem;padding:.35rem .8rem;font-size:.7rem;font-weight:600;
+      cursor:pointer;transition:all .2s;white-space:nowrap;font-family:inherit
+    }
+    .nav-tab:hover{background:var(--surface-hover);border-color:var(--accent)}
+    .nav-tab.active{
+      background:var(--tab-active-bg);color:var(--tab-active-text);
+      border-color:var(--accent);box-shadow:var(--tab-active-shadow)
+    }
+
+    /* ========== TAB PANELS ========== */
+    .tab-panel{display:none;flex:1}
+    .tab-panel.active{display:flex;flex-direction:column;gap:.75rem}
+    @media(min-width:768px){.tab-panel.active{flex-direction:row}}
+
+    /* ========== CALCULATOR PANEL ========== */
+    .calc-panel{
+      width:100%;
+      background:var(--panel-bg);backdrop-filter:var(--panel-backdrop);
+      border-radius:.85rem;border:1px solid var(--panel-border);padding:1rem;
+      transition: all .3s ease;
+    }
+    .calc-panel h3{color:var(--accent);font-size:.9rem;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;transition:color .3s ease}
+    .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    @media(max-width:500px){.calc-grid{grid-template-columns:1fr}}
+    .calc-field{display:flex;flex-direction:column;gap:.2rem}
+    .calc-field label{font-size:.65rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;transition:color .3s ease}
+    .calc-field input,.calc-field select{
+      background:var(--input-bg);border:1px solid var(--input-border);border-radius:.4rem;
+      padding:.4rem .5rem;color:var(--text-primary);font-size:.8rem;outline:none;
+      transition:border-color .2s,background .3s ease,color .3s ease;font-family:inherit
+    }
+    .calc-field input:focus,.calc-field select:focus{border-color:var(--accent);box-shadow:0 0 8px rgba(239,83,80,.2)}
+    .calc-field select option{background:var(--bg-solid);color:var(--text-primary)}
+    .calc-result{
+      margin-top:.75rem;padding:.6rem;
+      background:var(--surface-hover);border:1px solid var(--card-border);
+      border-radius:.5rem;font-size:.8rem;line-height:1.6;
+      transition: all .3s ease;
+    }
+    .calc-result .label{color:var(--text-secondary);font-size:.65rem;text-transform:uppercase;transition:color .3s ease}
+    .calc-result .value{color:var(--accent);font-weight:700;font-size:1rem;transition:color .3s ease}
+    .calc-btn{
+      margin-top:.5rem;
+      background:var(--btn-primary-bg);color:#fff;border:none;border-radius:.4rem;
+      padding:.5rem 1rem;font-size:.8rem;font-weight:700;cursor:pointer;
+      transition:all .2s;font-family:inherit;width:100%;
+      box-shadow:var(--btn-primary-shadow);
+    }
+    .calc-btn:hover{box-shadow:var(--btn-primary-hover-shadow);transform:translateY(-1px)}
+
+    /* ========== SAFETY CHECKLIST ========== */
+    .checklist{display:flex;flex-direction:column;gap:.4rem}
+    .check-item{
+      display:flex;align-items:flex-start;gap:.5rem;padding:.4rem .5rem;
+      background:var(--check-bg);border:1px solid var(--check-border);border-radius:.4rem;
+      cursor:pointer;transition:all .2s
+    }
+    .check-item:hover{background:var(--check-hover-bg);border-color:var(--accent)}
+    .check-item.checked{background:var(--check-checked-bg);border-color:var(--check-checked-border)}
+    .check-item.checked .check-icon{color:var(--safe-text)}
+    .check-icon{font-size:1.1rem;flex-shrink:0;transition:color .2s;color:var(--check-icon-color)}
+    .check-text{font-size:.75rem;line-height:1.4}
+    .check-text strong{color:var(--accent);display:block;font-size:.7rem;transition:color .3s ease}
+    .check-score{margin-top:.75rem;padding:.5rem;text-align:center;border-radius:.5rem;font-weight:700;font-size:.9rem}
+    .check-score.danger{background:var(--danger-bg);border:1px solid var(--danger-border);color:var(--danger-text)}
+    .check-score.warning{background:var(--warning-bg);border:1px solid var(--warning-border);color:var(--warning-text)}
+    .check-score.safe{background:var(--safe-bg);border:1px solid var(--safe-border);color:var(--safe-text)}
+
+    /* ========== PROTOCOL CARDS ========== */
+    .protocol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem}
+    .protocol-card{
+      background:var(--card-bg);border:1px solid var(--card-border);border-radius:.6rem;
+      padding:.6rem;cursor:pointer;transition:all .2s
+    }
+    .protocol-card:hover{background:var(--card-bg-hover);border-color:var(--card-border-hover);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+    .protocol-card.selected{background:var(--card-bg-hover);border-color:var(--accent);box-shadow:0 0 12px rgba(239,83,80,.2)}
+    .protocol-card h4{color:var(--accent);font-size:.8rem;margin-bottom:.3rem;transition:color .3s ease}
+    .protocol-card p{color:var(--text-secondary);font-size:.7rem;line-height:1.4;transition:color .3s ease}
+    .protocol-card .tag{display:inline-block;background:var(--tag-bg);color:var(--tag-text);border-radius:1rem;padding:.15rem .4rem;font-size:.6rem;margin-top:.3rem;margin-right:.2rem}
+
+    /* ========== COMPARISON TABLE ========== */
+    .compare-table{width:100%;border-collapse:collapse;font-size:.75rem}
+    .compare-table th{background:var(--table-header-bg);color:var(--table-header-text);padding:.4rem;text-align:left;border-bottom:1px solid var(--panel-border);transition:all .3s ease}
+    .compare-table td{padding:.35rem .4rem;border-bottom:1px solid var(--table-border);color:var(--text-secondary);transition:all .3s ease}
+    .compare-table tr:hover td{background:var(--table-row-hover)}
+    .compare-table .highlight{color:var(--table-highlight);font-weight:600}
+    .compare-select{display:flex;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap}
+    .compare-chip{
+      background:var(--chip-bg);border:1px solid var(--chip-border);color:var(--chip-text);
+      border-radius:2rem;padding:.25rem .6rem;font-size:.7rem;cursor:pointer;
+      transition:all .2s;font-family:inherit
+    }
+    .compare-chip.selected{background:var(--chip-selected-bg);border-color:var(--chip-selected-border);color:var(--text-primary)}
+    .compare-chip:hover{border-color:var(--accent)}
+
+    /* ========== PATIENT RECORD ========== */
+    .patient-form{display:flex;flex-direction:column;gap:.5rem}
+    .patient-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+    @media(max-width:500px){.patient-form .form-row{grid-template-columns:1fr}}
+    .form-group{display:flex;flex-direction:column;gap:.2rem}
+    .form-group label{font-size:.65rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;transition:color .3s ease}
+    .form-group input,.form-group select,.form-group textarea{
+      background:var(--input-bg);border:1px solid var(--input-border);border-radius:.4rem;
+      padding:.4rem .5rem;color:var(--text-primary);font-size:.8rem;outline:none;
+      transition:border-color .2s,background .3s ease,color .3s ease;font-family:inherit
+    }
+    .form-group textarea{resize:vertical;min-height:60px}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+    .form-group select option{background:var(--bg-solid);color:var(--text-primary)}
+    .patient-card{
+      background:var(--patient-card-bg);border:1px solid var(--patient-card-border);
+      border-radius:.6rem;padding:.6rem;margin-bottom:.5rem;transition:all .3s ease
+    }
+    .patient-card h4{color:var(--accent);font-size:.8rem;margin-bottom:.3rem;transition:color .3s ease}
+    .patient-card .meta{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.3rem}
+    .patient-card .meta-item{background:var(--meta-bg);border-radius:1rem;padding:.15rem .4rem;font-size:.65rem;color:var(--text-secondary);transition:all .3s ease}
+
+    /* ========== PROGRESS TRACKER ========== */
+    .progress-bar-container{background:var(--progress-bg);border-radius:1rem;height:1.2rem;overflow:hidden;position:relative;transition:background .3s ease}
+    .progress-bar{height:100%;border-radius:1rem;transition:width .5s;background:var(--progress-fill)}
+    .progress-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+    .progress-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.5rem}
+    .stat-card{background:var(--stat-bg);border:1px solid var(--stat-border);border-radius:.5rem;padding:.5rem;text-align:center;transition:all .3s ease}
+    .stat-card .stat-value{font-size:1.1rem;font-weight:700;color:var(--stat-value);transition:color .3s ease}
+    .stat-card .stat-label{font-size:.6rem;color:var(--stat-label);text-transform:uppercase;transition:color .3s ease}
+
+    /* ========== EXPORT BUTTONS ========== */
+    .export-bar{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+    .export-btn{
+      background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);
+      color:var(--btn-secondary-text);border-radius:.4rem;padding:.3rem .6rem;
+      font-size:.65rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;
+      gap:.25rem;font-family:inherit
+    }
+    .export-btn:hover{background:var(--btn-secondary-hover-bg);color:var(--accent);border-color:var(--accent)}
+    .export-btn svg{width:13px;height:13px}
+
+    /* ========== MAIN LAYOUT ========== */
+    main{flex:1;display:flex;flex-direction:column;gap:.75rem}
+    .video-section{flex:1;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+    .camera-wrapper{position:relative;width:100%;max-width:640px}
+    .video-container{
+      position:relative;width:100%;aspect-ratio:4/3;border-radius:1rem;overflow:hidden;
+      border:2px solid var(--video-border);background:var(--video-bg);
+      transition:all .5s cubic-bezier(.4,0,.2,1)
+    }
+    .video-container.active{border-color:var(--video-border-active);box-shadow:var(--video-shadow-active)}
+    video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+    .video-overlay{
+      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;color:var(--video-overlay-text);text-align:center;
+      padding:1.5rem;background:var(--video-overlay-bg);transition:opacity .4s,background .3s ease
+    }
+    .video-overlay .camera-icon{font-size:2.5rem;margin-bottom:.75rem;opacity:.5}
+    .video-overlay p{font-size:.85rem;max-width:260px;line-height:1.5}
+    .visualizer{position:absolute;bottom:.6rem;right:.6rem;width:60px;height:60px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .visualizer-core{
+      width:40px;height:40px;border-radius:50%;background:var(--visualizer-bg);
+      backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;
+      transition:all .4s
+    }
+    .visualizer-core.speaking{background:var(--visualizer-speaking);animation:scale-pulse .8s infinite}
+    .visualizer-core.listening{background:var(--visualizer-listening);box-shadow:var(--visualizer-listening-shadow)}
+    @keyframes scale-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    .visualizer svg{width:18px;height:18px;color:#fff}
+    .camera-button-area{position:absolute;bottom:.8rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;justify-content:center}
+    .control-btn{
+      display:flex;align-items:center;justify-content:center;gap:.5rem;
+      padding:.65rem 1.8rem;border:none;border-radius:3rem;font-weight:700;
+      font-size:.85rem;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);
+      letter-spacing:.02em;box-shadow:0 6px 24px rgba(0,0,0,.2);position:relative;
+      overflow:hidden;backdrop-filter:blur(12px)
+    }
+    .control-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .5s}
+    .control-btn:hover::before{left:100%}
+    .control-btn:active{transform:scale(.96)}
+    .control-btn.start{background:linear-gradient(135deg,rgba(183,28,28,.95),rgba(211,47,47,.95));color:#fff;box-shadow:0 6px 24px rgba(183,28,28,.5)}
+    .control-btn.start:hover{box-shadow:0 10px 32px rgba(211,47,47,.6);transform:translateY(-2px)}
+    .control-btn.stop{background:linear-gradient(135deg,rgba(239,83,80,.9),rgba(211,47,47,.9));color:#fff;box-shadow:0 6px 24px rgba(239,83,80,.5)}
+    .control-btn.stop:hover{box-shadow:0 10px 32px rgba(239,83,80,.6);transform:translateY(-2px)}
+    .control-btn:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+    .control-btn svg{width:18px;height:18px;flex-shrink:0}
+    .status-message{min-height:1.2rem;text-align:center;font-weight:500;font-size:.8rem;margin-top:.3rem}
+    .status-message.listening{color:var(--accent)}
+    .status-message.speaking{color:var(--accent-bright)}
+    .status-message.connecting{color:var(--accent-muted)}
+    .status-message.error{color:#f87171}
+    .transcription-section{width:100%;max-height:350px}
+    @media(min-width:768px){.transcription-section{width:360px;max-height:none}}
+    .transcription-container{
+      background:var(--panel-bg);backdrop-filter:var(--panel-backdrop);
+      border-radius:.85rem;border:1px solid var(--panel-border);padding:1rem;
+      height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;
+      transition:all .3s ease
+    }
+    .transcription-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:.4rem;border-bottom:1px solid var(--card-border)}
+    .transcription-header h3{color:var(--accent);font-size:.8rem;margin:0;transition:color .3s ease}
+    .transcription-actions{display:flex;gap:.3rem}
+    .action-btn{
+      background:var(--btn-secondary-bg);border:1px solid var(--btn-secondary-border);
+      color:var(--btn-secondary-text);border-radius:.4rem;padding:.3rem .5rem;
+      font-size:.65rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;
+      gap:.25rem;font-family:inherit
+    }
+    .action-btn:hover{background:var(--btn-secondary-hover-bg);color:var(--accent);border-color:var(--accent)}
+    .action-btn.delete:hover{background:var(--action-delete-hover-bg);border-color:var(--action-delete-hover-border);color:var(--action-delete-hover-text)}
+    .action-btn.copied{background:var(--btn-secondary-hover-bg);border-color:var(--accent);color:var(--accent)}
+    .action-btn svg{width:13px;height:13px}
+    .transcription-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem}
+    .transcription-empty{color:var(--transcription-empty);text-align:center;padding:1.5rem;font-style:italic;font-size:.8rem;transition:color .3s ease}
+    .transcription-entry{display:flex;flex-direction:column;animation:msg-in .3s ease}
+    @keyframes msg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .transcription-entry.user{align-items:flex-end}
+    .transcription-label{font-size:.55rem;text-transform:uppercase;letter-spacing:.1em;color:var(--msg-label);margin-bottom:.15rem;padding:0 .4rem;transition:color .3s ease}
+    .transcription-bubble{max-width:85%;padding:.55rem .75rem;border-radius:.85rem;font-size:.8rem;line-height:1.4;position:relative}
+    .transcription-entry.user .transcription-bubble{background:var(--msg-user-bg);color:#fff;border-top-right-radius:.2rem}
+    .transcription-entry.agent .transcription-bubble{background:var(--msg-agent-bg);color:#fff;border-top-left-radius:.2rem}
+    .bubble-copy-btn{position:absolute;top:.25rem;right:.25rem;background:var(--bubble-copy-bg);border:none;color:rgba(255,255,255,.6);border-radius:.25rem;padding:.15rem .3rem;cursor:pointer;font-size:.6rem;transition:all .2s;opacity:0;display:flex;align-items:center}
+    .transcription-entry:hover .bubble-copy-btn{opacity:1}
+    .bubble-copy-btn:hover{background:var(--bubble-copy-hover);color:#fff}
+    .bubble-copy-btn.copied{background:rgba(239,83,80,.4);color:#fff}
+    .bubble-copy-btn svg{width:11px;height:11px}
+    .exo-info{
+      background:var(--exo-info-bg);border:1px solid var(--exo-info-border);
+      border-radius:.6rem;padding:.75rem;transition:all .3s ease
+    }
+    .exo-info h3{color:var(--accent);margin-bottom:.4rem;font-size:.8rem;transition:color .3s ease}
+    .exo-info ul{margin-left:1rem;margin-top:.3rem;color:var(--text-secondary);font-size:.75rem;line-height:1.5;transition:color .3s ease}
+    .toast{
+      position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);
+      background:var(--toast-bg);border:1px solid var(--toast-border);color:#fff;
+      padding:.6rem 1.2rem;border-radius:2rem;font-size:.8rem;z-index:2000;
+      backdrop-filter:blur(16px);transition:transform .4s cubic-bezier(.4,0,.2,1);
+      box-shadow:0 6px 24px rgba(0,0,0,.2)
+    }
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    .toast.error{border-color:var(--toast-error-border);background:var(--toast-error-bg)}
+    .install-overlay,.api-key-prompt{
+      position:fixed;inset:0;background:var(--overlay-bg);display:none;
+      align-items:center;justify-content:center;z-index:3000;padding:1rem;
+      backdrop-filter:var(--overlay-backdrop);transition:background .3s ease
+    }
+    .api-key-prompt{z-index:1000}
+    .install-overlay.show{display:flex}
+    .install-dialog,.api-key-dialog{
+      background:var(--dialog-bg);border:1px solid var(--dialog-border);
+      border-radius:1.2rem;padding:2rem;max-width:420px;width:100%;
+      box-shadow:var(--dialog-shadow);text-align:center;transition:all .3s ease
+    }
+    .install-dialog .app-icon{width:80px;height:80px;margin:0 auto 1rem;background:var(--logo-bg);border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;color:#fff;box-shadow:var(--logo-shadow)}
+    .install-dialog h2,.api-key-dialog h2{color:var(--accent);font-size:1.2rem;margin-bottom:.5rem;transition:color .3s ease}
+    .install-dialog p,.api-key-dialog p{color:var(--text-secondary);font-size:.8rem;line-height:1.5;margin-bottom:1.2rem;transition:color .3s ease}
+    .install-dialog .platform-hint{color:var(--text-muted);font-size:.7rem;margin-bottom:1rem;font-style:italic;transition:color .3s ease}
+    .install-dialog .btn-group{display:flex;gap:.6rem}
+    .install-dialog .btn-install{flex:1;padding:.7rem;border:none;border-radius:.6rem;background:var(--btn-primary-bg);color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s}
+    .install-dialog .btn-cancel{padding:.7rem 1rem;border:1px solid var(--card-border);border-radius:.6rem;background:transparent;color:var(--text-secondary);font-size:.85rem;cursor:pointer;transition:all .2s}
+    .ios-instructions{display:none;background:var(--surface);border:1px solid var(--card-border);border-radius:.6rem;padding:.8rem;margin-top:.5rem;font-size:.75rem;color:var(--text-secondary);transition:all .3s ease}
+    .ios-instructions.show{display:block}
+    .ios-instructions .step{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
+    .ios-instructions .step:last-child{margin-bottom:0}
+    .ios-instructions .step-num{width:22px;height:22px;border-radius:50%;background:var(--card-bg);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--accent);flex-shrink:0;transition:all .3s ease}
+    .api-key-dialog{border-radius:1rem;padding:1.5rem}
+    .api-key-dialog input{width:100%;padding:.65rem .85rem;background:var(--input-bg);border:1px solid var(--accent);border-radius:.5rem;color:var(--text-primary);font-size:.8rem;margin-bottom:.8rem;outline:none;transition:border-color .2s,background .3s ease,color .3s ease}
+    .api-key-dialog input:focus{border-color:var(--accent-bright);box-shadow:0 0 10px rgba(239,83,80,.3)}
+    .api-key-dialog .dialog-btn{width:100%;padding:.65rem;border:none;border-radius:.5rem;background:var(--btn-primary-bg);color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px;transition:background .3s ease}
+    @media(max-width:767px){
+      .camera-wrapper{max-width:100%}h1{font-size:1.05rem}
+      .status-indicator{padding:.35rem .6rem}
+      .header-right{flex-wrap:wrap;justify-content:flex-end;gap:.4rem}
+      .nav-tabs{gap:.2rem}.nav-tab{padding:.3rem .6rem;font-size:.65rem}
+    }
+
+    /* ========== VISION PANEL ========== */
+    .vision-panel{
+      width:100%;max-width:640px;
+      background:var(--panel-bg);backdrop-filter:var(--panel-backdrop);
+      border:1px solid var(--panel-border);border-radius:.85rem;
+      overflow:hidden;transition:all .3s ease
+    }
+    .vision-header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.55rem .8rem;cursor:pointer;user-select:none;
+      background:var(--card-bg);border-bottom:1px solid transparent;
+      transition:all .2s
+    }
+    .vision-header:hover{background:var(--card-bg-hover)}
+    .vision-header.open{border-bottom-color:var(--card-border)}
+    .vision-header-left{display:flex;align-items:center;gap:.5rem}
+    .vision-header-left span:first-child{font-size:1rem}
+    .vision-title{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.02em}
+    .vision-badge{
+      background:var(--accent);color:#fff;font-size:.55rem;font-weight:700;
+      padding:.1rem .35rem;border-radius:1rem;letter-spacing:.05em
+    }
+    .vision-chevron{
+      width:14px;height:14px;color:var(--text-muted);
+      transition:transform .3s;flex-shrink:0
+    }
+    .vision-chevron.open{transform:rotate(180deg)}
+    .vision-body{
+      max-height:0;overflow:hidden;
+      transition:max-height .4s cubic-bezier(.4,0,.2,1)
+    }
+    .vision-body.open{max-height:1200px}
+    .vision-categories{display:flex;flex-direction:column;gap:0}
+    .vision-cat{border-bottom:1px solid var(--card-border)}
+    .vision-cat:last-child{border-bottom:none}
+    .vision-cat-header{
+      display:flex;align-items:center;gap:.45rem;
+      padding:.45rem .8rem;font-size:.72rem;color:var(--text-secondary);
+      font-weight:600;cursor:pointer;background:transparent;border:none;
+      width:100%;text-align:left;transition:background .15s;font-family:inherit
+    }
+    .vision-cat-header:hover{background:var(--surface-hover)}
+    .vision-cat-header .cat-icon{font-size:.95rem;flex-shrink:0}
+    .vision-cat-header .cat-label{flex:1}
+    .vision-cat-header .cat-arrow{
+      width:11px;height:11px;color:var(--text-muted);
+      transition:transform .25s;flex-shrink:0
+    }
+    .vision-cat-header.open .cat-arrow{transform:rotate(90deg)}
+    .vision-chips{
+      display:none;flex-wrap:wrap;gap:.3rem;
+      padding:.4rem .8rem .6rem
+    }
+    .vision-chips.open{display:flex}
+    .vchip{
+      display:inline-flex;align-items:center;gap:.3rem;
+      background:var(--chip-bg);border:1px solid var(--chip-border);
+      color:var(--chip-text);border-radius:1rem;
+      padding:.25rem .6rem;font-size:.68rem;cursor:pointer;
+      transition:all .18s;line-height:1.3;font-family:inherit
+    }
+    .vchip:hover{
+      background:var(--chip-selected-bg);border-color:var(--accent);
+      color:var(--accent);transform:translateY(-1px);
+      box-shadow:0 2px 8px rgba(239,83,80,.2)
+    }
+    .vchip:active{transform:scale(.96)}
+    .vchip.sent{
+      background:rgba(76,175,80,.15);border-color:rgba(76,175,80,.5);
+      color:#4CAF50
+    }
+    .vchip svg{width:10px;height:10px;flex-shrink:0}
+    .vision-status-bar{
+      display:flex;align-items:center;gap:.4rem;
+      padding:.35rem .8rem;font-size:.65rem;color:var(--text-muted);
+      border-top:1px solid var(--card-border);
+      background:var(--surface)
+    }
+    .vision-status-dot{
+      width:6px;height:6px;border-radius:50%;
+      background:var(--status-dot-inactive);flex-shrink:0;
+      transition:background .3s
+    }
+    .vision-status-dot.active{
+      background:#4CAF50;
+      box-shadow:0 0 6px rgba(76,175,80,.5);
+      animation:dot-pulse 1.5s infinite
+    }
+    @keyframes dot-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <div class="exo-logo">EXO</div>
+        <div>
+          <h1><span class="hadj">HADJ</span> <span class="exo">EXO</span> <span class="med">MED</span></h1>
+          <p class="subtitle">Expert en exosquelettes medicaux</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Basculer mode clair/sombre">
+          <svg id="themeIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+        <button class="install-btn" id="installBtn" onclick="promptInstall()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Installer
+        </button>
+        <div class="status-indicator">
+          <div class="status-dot" id="statusDot"></div>
+          <span class="status-text" id="statusText">INACTIF</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="tools-display" id="toolsDisplay"></div>
+
+    <!-- ========== NAVIGATION TABS ========== -->
+    <div class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-tab="assistant">Assistant</button>
+      <button class="nav-tab" data-tab="calculators">Calculateurs</button>
+      <button class="nav-tab" data-tab="safety">Securite</button>
+      <button class="nav-tab" data-tab="protocols">Protocoles</button>
+      <button class="nav-tab" data-tab="compare">Comparaison</button>
+      <button class="nav-tab" data-tab="patient">Patient</button>
+      <button class="nav-tab" data-tab="bom">Nomenclature</button>
+      <button class="nav-tab" data-tab="journal">📒 Journal</button>
+      <button class="nav-tab" data-tab="neuro">🧠 Neuro/BCI</button>
+    </div>
+
+    <!-- ========== TAB: ASSISTANT ========== -->
+    <div class="tab-panel active" id="tab-assistant">
+      <main>
+        <div class="video-section">
+          <div class="camera-wrapper">
+            <div class="video-container" id="videoContainer">
+              <video id="video" autoplay playsinline muted></video>
+              <div class="video-overlay" id="videoOverlay">
+                <div class="camera-icon">&#129482;</div>
+                <p>Cliquez pour demarrer l'assistant Exosquelette Medical</p>
+              </div>
+              <div class="visualizer">
+                <div class="visualizer-core" id="visualizerCore">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                </div>
+              </div>
+              <div class="camera-button-area">
+                <button id="controlBtn" class="control-btn start">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span id="btnText">Demarrer l'Assistant</span>
+                </button>
+              </div>
+              <canvas id="canvas" style="display:none"></canvas>
+            </div>
+          </div>
+          <div class="status-message" id="statusMessage"></div>
+
+          <!-- ========== VISION PANEL ========== -->
+          <div class="vision-panel" id="visionPanel">
+            <div class="vision-header" id="visionHeader" onclick="toggleVisionPanel()">
+              <div class="vision-header-left">
+                <span>📷</span>
+                <span class="vision-title">VISION PAR CAMÉRA</span>
+                <span class="vision-badge">IA</span>
+              </div>
+              <svg class="vision-chevron" id="visionChevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+            <div class="vision-body" id="visionBody">
+              <div class="vision-categories">
+
+                <!-- Cat 1 : Exosquelette -->
+                <div class="vision-cat">
+                  <button class="vision-cat-header" onclick="toggleVisionCat(this)">
+                    <span class="cat-icon">🦿</span>
+                    <span class="cat-label">Inspection de l'exosquelette</span>
+                    <svg class="cat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <div class="vision-chips">
+                    <span class="vchip" onclick="sendVisionCmd(this,'Analyse l\'alignement mécanique de cet exosquelette')">🔍 Alignement mécanique</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Identifie les composants visibles et leur état général')">⚙️ Identifier composants</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Y a-t-il des défauts visibles : fissures, jeu, désalignement ?')">⚠️ Détecter défauts</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Vérifie la fixation des attaches et harnais sur le patient')">🔧 Vérifier fixations</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Évalue l\'état du câblage et des connecteurs visibles')">🔌 Câblage & connecteurs</span>
+                  </div>
+                </div>
+
+                <!-- Cat 2 : Marche & Posture -->
+                <div class="vision-cat">
+                  <button class="vision-cat-header" onclick="toggleVisionCat(this)">
+                    <span class="cat-icon">🚶</span>
+                    <span class="cat-label">Analyse marche & posture</span>
+                    <svg class="cat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <div class="vision-chips">
+                    <span class="vchip" onclick="sendVisionCmd(this,'Analyse la posture et la symétrie corporelle du patient')">🧍 Posture & symétrie</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Observe le patron de marche et identifie les anomalies cinématiques')">👣 Patron de marche</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Estime l\'amplitude articulaire visible : hanche, genou, cheville')">📐 Amplitudes articulaires</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Détecte une boiterie, compensation ou démarche anormale')">🔄 Détecter boiterie</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Évalue l\'équilibre et la stabilité du patient en position debout')">⚖️ Équilibre & stabilité</span>
+                  </div>
+                </div>
+
+                <!-- Cat 3 : Schémas & Docs -->
+                <div class="vision-cat">
+                  <button class="vision-cat-header" onclick="toggleVisionCat(this)">
+                    <span class="cat-icon">📋</span>
+                    <span class="cat-label">Lecture de schémas & documents</span>
+                    <svg class="cat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <div class="vision-chips">
+                    <span class="vchip" onclick="sendVisionCmd(this,'Lis et explique ce schéma électronique')">⚡ Schéma électronique</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Identifie les composants sur ce PCB et leur rôle')">🟢 Analyse PCB</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Analyse ce plan mécanique : cotes, assemblage, contraintes')">📏 Plan mécanique</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Décris ce diagramme de contrôle et explique la logique')">🔁 Diagramme contrôle</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Lis les valeurs et données affichées à l\'écran ou sur ce document')">📊 Lire données affichées</span>
+                  </div>
+                </div>
+
+                <!-- Cat 4 : Identification composants -->
+                <div class="vision-cat">
+                  <button class="vision-cat-header" onclick="toggleVisionCat(this)">
+                    <span class="cat-icon">⚙️</span>
+                    <span class="cat-label">Identification de composants</span>
+                    <svg class="cat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <div class="vision-chips">
+                    <span class="vchip" onclick="sendVisionCmd(this,'Identifie ce moteur : type, taille probable, spécifications estimées')">🔋 Identifier moteur</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Quel type de capteur est-ce ? Donne ses caractéristiques et références')">📡 Identifier capteur</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Identifie ce microcontrôleur ou carte embarquée')">💻 Identifier MCU / carte</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Identifie ce matériau structurel : aluminium, carbone, titane ?')">🏗️ Identifier matériau</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Analyse cette articulation : type de liaison, degrés de liberté')">🔩 Analyser articulation</span>
+                  </div>
+                </div>
+
+                <!-- Cat 5 : Évaluation clinique -->
+                <div class="vision-cat">
+                  <button class="vision-cat-header" onclick="toggleVisionCat(this)">
+                    <span class="cat-icon">🏥</span>
+                    <span class="cat-label">Évaluation clinique rapide</span>
+                    <svg class="cat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <div class="vision-chips">
+                    <span class="vchip" onclick="sendVisionCmd(this,'Estime les paramètres morphologiques du patient pour ajuster l\'exosquelette')">📏 Morphologie patient</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Propose des réglages d\'ajustement pour mieux adapter l\'exosquelette')">🎯 Réglages d'ajustement</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Y a-t-il des points de pression, rougeurs ou inconfort visibles ?')">🩹 Points de pression</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Évalue l\'installation du patient dans l\'exosquelette : position, sécurité')">✅ Valider installation</span>
+                  </div>
+                </div>
+
+                <!-- Cat 6 : Montage & Sécurité -->
+                <div class="vision-cat">
+                  <button class="vision-cat-header" onclick="toggleVisionCat(this)">
+                    <span class="cat-icon">🔬</span>
+                    <span class="cat-label">Montage, câblage & sécurité</span>
+                    <svg class="cat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <div class="vision-chips">
+                    <span class="vchip" onclick="sendVisionCmd(this,'Vérifie si ce câblage est correct, sécurisé et conforme')">🔌 Vérifier câblage</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Y a-t-il des risques électriques visibles : fils exposés, court-circuit ?')">⚡ Risques électriques</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Guide-moi pour assembler cette partie de l\'exosquelette')">🛠️ Guider assemblage</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Valide la fixation mécanique de ce sous-ensemble : vis, clips, attaches')">✔️ Valider fixation</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Identifie tout risque de sécurité visible pour le patient ou l\'opérateur')">🚨 Audit sécurité visuel</span>
+                  </div>
+                </div>
+
+                <!-- Cat 7 : Simulation & Référence -->
+                <div class="vision-cat">
+                  <button class="vision-cat-header" onclick="toggleVisionCat(this)">
+                    <span class="cat-icon">💻</span>
+                    <span class="cat-label">Simulation & affichage écran</span>
+                    <svg class="cat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <div class="vision-chips">
+                    <span class="vchip" onclick="sendVisionCmd(this,'Lis et commente ce graphique ou ces courbes affichées à l\'écran')">📈 Lire courbes écran</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Analyse ce code source visible et identifie les problèmes ou améliorations')">🐛 Analyser code visible</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Décris et explique ce modèle 3D ou schéma URDF visible')">🤖 Modèle 3D / URDF</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Lis les résultats de simulation et explique les performances')">📊 Résultats simulation</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Identifie les erreurs visibles dans ce terminal ou log de débogage')">🖥️ Lire logs terminal</span>
+                  </div>
+                </div>
+
+                <!-- Cat 8 : Urgence & Alarme -->
+                <div class="vision-cat">
+                  <button class="vision-cat-header" onclick="toggleVisionCat(this)">
+                    <span class="cat-icon">🚨</span>
+                    <span class="cat-label">Urgence & situation critique</span>
+                    <svg class="cat-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+                  <div class="vision-chips">
+                    <span class="vchip" onclick="sendVisionCmd(this,'URGENCE : le patient semble en difficulté, que faire immédiatement ?')">🆘 Patient en difficulté</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Je vois de la fumée ou une odeur de brûlé — que faire ?')">🔥 Surchauffe détectée</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'Le patient a chuté avec l\'exosquelette — protocole d\'urgence ?')">⬇️ Chute patient</span>
+                    <span class="vchip" onclick="sendVisionCmd(this,'L\'exosquelette ne répond plus aux commandes — que faire ?')">⛔ Panne système</span>
+                  </div>
+                </div>
+
+              </div>
+              <div class="vision-status-bar">
+                <div class="vision-status-dot" id="visionStatusDot"></div>
+                <span id="visionStatusText">Caméra inactive — démarrez l'assistant</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="transcription-section">
+          <div class="transcription-container">
+            <div class="transcription-header">
+              <h3>HADJ ExoMed Expert</h3>
+              <div class="transcription-actions">
+                <button class="action-btn" id="copyAllBtn" onclick="copyAllConversation()">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  Copier
+                </button>
+                <button class="action-btn delete" id="deleteAllBtn" onclick="deleteAllConversation()">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  Supprimer
+                </button>
+              </div>
+            </div>
+            <div class="transcription-messages" id="transcriptionMessages">
+              <div class="transcription-empty">La transcription apparaitra ici...</div>
+              <div class="exo-info">
+                <h3>HADJ ExoMed Expert</h3>
+                <p style="color:var(--text-secondary);font-size:.75rem">Je peux vous aider avec :</p>
+                <ul>
+                  <li>Conception biomecanique d'exosquelettes</li>
+                  <li>Actionneurs (moteurs, pneumatiques, SEA)</li>
+                  <li>Capteurs (EMG, IMU, force/couple, encodeurs)</li>
+                  <li>Algorithmes de controle (PID, impedance, adaptatif)</li>
+                  <li>Analyse de la marche et readaptation</li>
+                  <li>Normes de securite (ISO 13482, IEC 62304)</li>
+                  <li>Systemes embarques temps reel</li>
+                  <li>Conception mecanique (liaisons, materiaux)</li>
+                  <li>Interaction humain-robot (HRI)</li>
+                  <li>Genie biomed et physiologie</li>
+                  <li>Programmation (C/C++, Python, ROS2)</li>
+                  <li>Simulation (MATLAB, OpenSim, Gazebo)</li>
+                  <li>📷 Vision : inspection exo, marche, schémas, composants</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ========== TAB: CALCULATORS ========== -->
+    <div class="tab-panel" id="tab-calculators">
+      <div class="calc-panel">
+        <h3>&#128290; Calculateur de Couple Articulaire</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Masse du patient (kg)</label>
+            <input type="number" id="calcMass" value="75" min="20" max="150" step="1">
+          </div>
+          <div class="calc-field">
+            <label>Articulation</label>
+            <select id="calcJoint">
+              <option value="hip">Hanche</option>
+              <option value="knee">Genou</option>
+              <option value="ankle">Cheville</option>
+              <option value="shoulder">Epaule</option>
+              <option value="elbow">Coude</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Angle max (degres)</label>
+            <input type="number" id="calcAngle" value="60" min="10" max="180" step="5">
+          </div>
+          <div class="calc-field">
+            <label>Vitesse angulaire (deg/s)</label>
+            <input type="number" id="calcSpeed" value="90" min="10" max="360" step="10">
+          </div>
+          <div class="calc-field">
+            <label>Ratio d'assistance</label>
+            <select id="calcAssist">
+              <option value="0.3">30% (minimale)</option>
+              <option value="0.5">50% (moderee)</option>
+              <option value="0.7" selected>70% (standard)</option>
+              <option value="0.9">90% (maximale)</option>
+              <option value="1.0">100% (passive)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Facteur de securite</label>
+            <select id="calcSafety">
+              <option value="1.5">1.5x (laboratoire)</option>
+              <option value="2.0" selected>2.0x (standard)</option>
+              <option value="2.5">2.5x (clinique)</option>
+              <option value="3.0">3.0x (pediatrique)</option>
+            </select>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calculateTorque()">Calculer le Couple</button>
+        <div class="calc-result" id="torqueResult" style="display:none"></div>
+      </div>
+
+      <div class="calc-panel">
+        <h3>&#9889; Calculateur de Budget Energetique</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Tension batterie (V)</label>
+            <input type="number" id="calcVoltage" value="24" min="12" max="48" step="1">
+          </div>
+          <div class="calc-field">
+            <label>Capacite (Ah)</label>
+            <input type="number" id="calcCapacity" value="10" min="1" max="50" step="1">
+          </div>
+          <div class="calc-field">
+            <label>Nb moteurs</label>
+            <input type="number" id="calcMotors" value="4" min="1" max="12" step="1">
+          </div>
+          <div class="calc-field">
+            <label>Puissance moteur (W)</label>
+            <input type="number" id="calcMotorPower" value="50" min="5" max="500" step="5">
+          </div>
+          <div class="calc-field">
+            <label>Duty cycle (%)</label>
+            <input type="number" id="calcDuty" value="60" min="10" max="100" step="5">
+          </div>
+          <div class="calc-field">
+            <label>Consommation electronique (W)</label>
+            <input type="number" id="calcElecPower" value="15" min="1" max="100" step="1">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calculatePower()">Calculer l'Autonomie</button>
+        <div class="calc-result" id="powerResult" style="display:none"></div>
+      </div>
+
+      <div class="calc-panel">
+        <h3>&#128207; Calculateur de Cinematique de Marche</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Taille du patient (cm)</label>
+            <input type="number" id="calcHeight" value="175" min="100" max="220" step="1">
+          </div>
+          <div class="calc-field">
+            <label>Vitesse de marche (m/s)</label>
+            <input type="number" id="calcWalkSpeed" value="1.2" min="0.1" max="3.0" step="0.1">
+          </div>
+          <div class="calc-field">
+            <label>Cadence (pas/min)</label>
+            <input type="number" id="calcCadence" value="100" min="40" max="180" step="5">
+          </div>
+          <div class="calc-field">
+            <label>Pathologie</label>
+            <select id="calcPathology">
+              <option value="normal">Normal</option>
+              <option value="stroke">AVC (hemiplegie)</option>
+              <option value="sci">Lesion medullaire</option>
+              <option value="ms">Sclerose en plaques</option>
+              <option value="parkinson">Parkinson</option>
+              <option value="cp">Paralysie cerebrale</option>
+            </select>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calculateGait()">Analyser la Marche</button>
+        <div class="calc-result" id="gaitResult" style="display:none"></div>
+      </div>
+
+      <div class="calc-panel">
+        <h3>🎛️ Calculateur de Réglage PID</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Méthode de réglage</label>
+            <select id="pidMethod">
+              <option value="zn">Ziegler-Nichols (boucle ouverte)</option>
+              <option value="cc">Cohen-Coon</option>
+              <option value="manual">Manuel direct</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Gain statique K</label>
+            <input type="number" id="pidK" value="2.5" step="0.1" min="0.1">
+          </div>
+          <div class="calc-field">
+            <label>Temps de montée L (s)</label>
+            <input type="number" id="pidL" value="0.05" step="0.01" min="0.001">
+          </div>
+          <div class="calc-field">
+            <label>Constante de temps T (s)</label>
+            <input type="number" id="pidT" value="0.3" step="0.01" min="0.01">
+          </div>
+          <div class="calc-field">
+            <label>Bande passante cible (Hz)</label>
+            <input type="number" id="pidBW" value="10" step="1" min="1" max="1000">
+          </div>
+          <div class="calc-field">
+            <label>Anti-windup limit (Nm)</label>
+            <input type="number" id="pidWindup" value="40" step="1" min="1">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calculatePID()">Calculer Gains PID</button>
+        <div class="calc-result" id="pidResult" style="display:none"></div>
+      </div>
+
+      <div class="calc-panel">
+        <h3>🌀 Calculateur SEA (Actionneur Élastique Série)</h3>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Couple max requis (Nm)</label>
+            <input type="number" id="seaTorque" value="30" step="1" min="1">
+          </div>
+          <div class="calc-field">
+            <label>Déflexion max ressort (°)</label>
+            <input type="number" id="seaDeflection" value="15" step="1" min="1" max="45">
+          </div>
+          <div class="calc-field">
+            <label>Bande passante force cible (Hz)</label>
+            <input type="number" id="seaBW" value="30" step="1" min="1" max="200">
+          </div>
+          <div class="calc-field">
+            <label>Résolution encodeur (ppr)</label>
+            <input type="number" id="seaEncoder" value="4096" step="1" min="100">
+          </div>
+          <div class="calc-field">
+            <label>Ratio de réduction</label>
+            <input type="number" id="seaRatio" value="50" step="1" min="1" max="500">
+          </div>
+          <div class="calc-field">
+            <label>Inertie moteur (kg·m²)</label>
+            <input type="number" id="seaInertia" value="0.0001" step="0.00001" min="0.000001">
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calculateSEA()">Dimensionner le SEA</button>
+        <div class="calc-result" id="seaResult" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- ========== TAB: SAFETY ========== -->
+    <div class="tab-panel" id="tab-safety">
+      <div class="calc-panel" style="flex:1">
+        <h3>&#9888;&#65039; Checklist de Securite Pre-Utilisation</h3>
+        <div class="checklist" id="safetyChecklist">
+          <div class="check-item" onclick="toggleCheck(this,0)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Verification mecanique</strong>Verifier l'integrite de la structure, des vis, des articulations et des attaches. Aucun jeu excessif, aucune fissure.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,1)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Verification electrique</strong>Verifier les connexions, l'isolation des cables, l'absence de fils exposes. Tension de la batterie suffisante (>20%).</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,2)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Limites de couple</strong>Verifier que les limites de couple sont configurees selon le protocole du patient. Test de l'arret d'urgence.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,3)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Calibration des capteurs</strong>Calibrer les encodeurs, IMU et capteurs de force. Verifier la coherence des donnees.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,4)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Ajustement au patient</strong>Verifier que l'exosquelette est correctement ajuste au morphotype du patient. Aucune pression excessive.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,5)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Communication</strong>Verifier la communication entre le controleur, les actionneurs et l'interface. Test de latence.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,6)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Environnement</strong>Espace de marche degage, sol antidérapant, tapis de protection en cas de chute, fauteuil roulant a proximite.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,7)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Consentement du patient</strong>Le patient a ete informe des risques, a signe le consentement, et comprend le fonctionnement de l'arret d'urgence.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,8)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Personnel forme</strong>Au moins un operateur forme est present. Il connait les procedures d'urgence et les limites du patient.</div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this,9)">
+            <span class="check-icon">&#9744;</span>
+            <div class="check-text"><strong>Verification logicielle</strong>Version du firmware a jour, logs precedents verifies, parametres patient charges correctement.</div>
+          </div>
+        </div>
+        <div class="check-score" id="safetyScore" style="display:none"></div>
+        <button class="calc-btn" onclick="evaluateSafety()" style="margin-top:.5rem">Evaluer la Securite</button>
+        <div class="export-bar" style="margin-top:.5rem">
+          <button class="export-btn" onclick="exportSafetyReport()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Exporter Rapport
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TAB: PROTOCOLS ========== -->
+    <div class="tab-panel" id="tab-protocols">
+      <div class="calc-panel" style="flex:1">
+        <h3>&#128203; Protocoles de Readaptation</h3>
+        <div class="protocol-grid" id="protocolGrid"></div>
+        <div class="calc-result" id="protocolDetail" style="display:none;margin-top:.75rem"></div>
+      </div>
+    </div>
+
+    <!-- ========== TAB: COMPARE ========== -->
+    <div class="tab-panel" id="tab-compare">
+      <div class="calc-panel" style="flex:1">
+        <h3>&#128202; Comparaison de Composants</h3>
+        <div class="form-group" style="margin-bottom:.75rem">
+          <label>Categorie</label>
+          <select id="compareCategory" onchange="updateComparison()">
+            <option value="motors">Actionneurs Rotatifs</option>
+            <option value="sensors">Capteurs EMG</option>
+            <option value="imu">Centrales Inertiels (IMU)</option>
+            <option value="batteries">Batteries</option>
+            <option value="mcu">Microcontrôleurs</option>
+            <option value="linear">Actionneurs Linéaires</option>
+          </select>
+        </div>
+        <div id="compareTable"></div>
+      </div>
+    </div>
+
+    <!-- ========== TAB: PATIENT ========== -->
+    <div class="tab-panel" id="tab-patient">
+      <div class="calc-panel" style="flex:1">
+        <h3>&#128100; Dossier Patient</h3>
+        <div class="patient-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" id="patientName" placeholder="Nom du patient">
+            </div>
+            <div class="form-group">
+              <label>Prenom</label>
+              <input type="text" id="patientFirstName" placeholder="Prenom">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="patientAge" placeholder="Ans" min="1" max="120">
+            </div>
+            <div class="form-group">
+              <label>Sexe</label>
+              <select id="patientSex">
+                <option value="M">Masculin</option>
+                <option value="F">Feminin</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Taille (cm)</label>
+              <input type="number" id="patientHeight" placeholder="cm" min="50" max="250">
+            </div>
+            <div class="form-group">
+              <label>Masse (kg)</label>
+              <input type="number" id="patientWeight" placeholder="kg" min="10" max="200">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Pathologie</label>
+            <select id="patientPathology">
+              <option value="">Selectionner...</option>
+              <option value="stroke">AVC / Hemiplegie</option>
+              <option value="sci_t">Lesion medullaire - Tetraplegie</option>
+              <option value="sci_p">Lesion medullaire - Paraplegie</option>
+              <option value="ms">Sclerose en plaques</option>
+              <option value="parkinson">Maladie de Parkinson</option>
+              <option value="cp">Paralysie cerebrale</option>
+              <option value="tbi">Traumatisme cranien</option>
+              <option value="other">Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ASIA Score (si lesion medullaire)</label>
+            <select id="patientAsia">
+              <option value="">N/A</option>
+              <option value="A">A - Complete</option>
+              <option value="B">B - Sensible incomplete</option>
+              <option value="C">C - Motrice incomplete (non fonctionnelle)</option>
+              <option value="D">D - Motrice incomplete (fonctionnelle)</option>
+              <option value="E">E - Normal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Notes cliniques</label>
+            <textarea id="patientNotes" placeholder="Observations, contre-indications, objectifs..."></textarea>
+          </div>
+          <button class="calc-btn" onclick="savePatient()">Enregistrer le Patient</button>
+          <div id="patientList" style="margin-top:.75rem"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TAB: BOM ========== -->
+    <div class="tab-panel" id="tab-bom">
+      <div class="calc-panel" style="flex:1">
+        <h3>&#128230; Nomenclature (Bill of Materials)</h3>
+        <div class="form-group" style="margin-bottom:.5rem">
+          <label>Type d'exosquelette</label>
+          <select id="bomType" onchange="generateBOM()">
+            <option value="lower">Membre inferieur complet</option>
+            <option value="knee">Genou uniquement</option>
+            <option value="ankle">Cheville uniquement</option>
+            <option value="upper">Membre superieur</option>
+            <option value="hand">Main</option>
+          </select>
+        </div>
+        <div id="bomTable"></div>
+        <div class="calc-result" id="bomSummary" style="display:none;margin-top:.5rem"></div>
+        <div class="export-bar">
+          <button class="export-btn" onclick="exportBOM()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Exporter CSV
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TAB: JOURNAL ========== -->
+    <div class="tab-panel" id="tab-journal">
+      <div class="calc-panel" style="flex:1">
+        <h3>📒 Journal de Séances</h3>
+        <div class="calc-grid" style="margin-bottom:.6rem">
+          <div class="calc-field">
+            <label>Date</label>
+            <input type="date" id="journalDate">
+          </div>
+          <div class="calc-field">
+            <label>Nom du patient</label>
+            <input type="text" id="journalPatient" placeholder="Nom du patient">
+          </div>
+          <div class="calc-field">
+            <label>Protocole appliqué</label>
+            <select id="journalProtocol">
+              <option value="CPM">CPM - Passif Continu</option>
+              <option value="Actif-Assisté">Actif-Assisté</option>
+              <option value="Marche">Entraînement Marche</option>
+              <option value="Résistif">Contre-résistance</option>
+              <option value="Équilibre">Équilibre</option>
+              <option value="Cheville">Cheville</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Durée (min)</label>
+            <input type="number" id="journalDuration" placeholder="30" min="1" max="180">
+          </div>
+          <div class="calc-field">
+            <label>Fatigue perçue (1-10)</label>
+            <input type="number" id="journalFatigue" placeholder="3" min="1" max="10">
+          </div>
+          <div class="calc-field">
+            <label>Douleur (0-10)</label>
+            <input type="number" id="journalPain" placeholder="2" min="0" max="10">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:.5rem">
+          <label>Observations cliniques</label>
+          <textarea id="journalNotes" placeholder="Comportement du patient, incidents, progrès observés..."></textarea>
+        </div>
+        <div class="export-bar" style="margin-bottom:.6rem">
+          <button class="calc-btn" style="margin-top:0;flex:1;width:auto" onclick="saveJournalEntry()">+ Enregistrer la Séance</button>
+          <button class="export-btn" onclick="exportJournal()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Exporter CSV
+          </button>
+          <button class="export-btn" onclick="clearJournal()" style="color:var(--danger-text);border-color:var(--danger-border)">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            Vider
+          </button>
+        </div>
+        <div id="journalStats" style="display:none;margin-bottom:.5rem"></div>
+        <div id="journalList" style="display:flex;flex-direction:column;gap:.4rem;max-height:380px;overflow-y:auto"></div>
+      </div>
+    </div>
+
+    <!-- ========== TAB: NEURO/BCI ========== -->
+    <div class="tab-panel" id="tab-neuro">
+      <div class="calc-panel" style="flex:1">
+        <h3>🧠 Interface Neuro-Motrice & BCI</h3>
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+
+          <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:.6rem;padding:.65rem">
+            <div style="color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:.35rem">⚡ EMG Surface – Pipeline de Détection d'Intention</div>
+            <div style="color:var(--text-secondary);font-size:.72rem;line-height:1.55">
+              <b>Avance temporelle :</b> Signaux EMG précèdent le mouvement de 100–300 ms → contrôle prédictif.<br>
+              <b>Pipeline :</b> Amplif. (×1000) → Passe-bande 20–500 Hz → Rectification → RMS 200 ms → Seuillage.<br>
+              <b>Features ML :</b> MAV, RMS, ZC, SSC, WL, AR4 → LDA / SVM / CNN-LSTM.<br>
+              <b>Muscles clés :</b> TA (flexion dorsale), GAS (flexion plantaire), RF (extension genou), BF (flexion genou), GM (extension hanche).
+            </div>
+          </div>
+
+          <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:.6rem;padding:.65rem">
+            <div style="color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:.35rem">🧠 EEG – Interface Cerveau-Machine</div>
+            <div style="color:var(--text-secondary);font-size:.72rem;line-height:1.55">
+              <b>Paradigmes :</b> SSVEP (flickering 8–15 Hz), P300 (stimulus rare 300 ms), Motor Imagery (imaginer mouvement).<br>
+              <b>Bandes :</b> Mu (8–12 Hz) et Bêta (13–30 Hz) — suppression = activation motrice corticale.<br>
+              <b>Électrodes :</b> C3 (moteur gauche), C4 (moteur droit), Cz (jambes), Pz (attention/P300).<br>
+              <b>Précision MI :</b> 70–85% avec 8–16 voies. Latence 200–500 ms.<br>
+              <b>Hardware :</b> OpenBCI Cyton (8ch, 250 Hz), g.USBamp (16ch, 2400 Hz), BrainProducts LiveAmp.
+            </div>
+          </div>
+
+          <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:.6rem;padding:.65rem">
+            <div style="color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:.35rem">🔁 Neuroplasticité & Apprentissage Moteur</div>
+            <div style="color:var(--text-secondary);font-size:.72rem;line-height:1.55">
+              <b>Principes fondamentaux :</b> Répétition intensive (>100 rep/séance), spécificité de tâche, feedback augmenté.<br>
+              <b>Loi de Hebb :</b> "Neurons that fire together, wire together" — renforcez les synapses actives simultanément.<br>
+              <b>Erreur motrice induite :</b> L'exosquelette peut perturber volontairement la trajectoire pour stimuler la plasticité.<br>
+              <b>Feedback multimodal :</b> Visuel (écran temps réel), proprioceptif (vibration), sonore (biofeedback EMG).
+            </div>
+          </div>
+
+          <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:.6rem;padding:.65rem">
+            <div style="color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:.35rem">📊 Calculateur – Seuillage EMG Adaptatif</div>
+            <div class="calc-grid" style="margin:.35rem 0">
+              <div class="calc-field">
+                <label>Bruit de fond RMS (µV)</label>
+                <input type="number" id="emgNoise" value="12" min="1" max="100">
+              </div>
+              <div class="calc-field">
+                <label>Ratio SNR cible</label>
+                <input type="number" id="emgSNR" value="4" min="2" max="20">
+              </div>
+              <div class="calc-field">
+                <label>Fréquence échantillonnage (Hz)</label>
+                <input type="number" id="emgFs" value="2000" min="500" max="10000">
+              </div>
+              <div class="calc-field">
+                <label>Fenêtre RMS (ms)</label>
+                <input type="number" id="emgWindow" value="200" min="50" max="500">
+              </div>
+            </div>
+            <button class="calc-btn" style="margin-top:.3rem" onclick="calculateEMG()">Calculer Seuils EMG</button>
+            <div class="calc-result" id="emgResult" style="display:none;margin-top:.4rem"></div>
+          </div>
+
+          <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:.6rem;padding:.65rem">
+            <div style="color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:.35rem">💻 Code – Détection Intention EMG (C embarqué)</div>
+            <pre style="background:rgba(0,0,0,.35);border-radius:.4rem;padding:.55rem;font-size:.62rem;color:var(--accent-muted);overflow-x:auto;line-height:1.5;white-space:pre-wrap">#define FS       2000   // Hz
+#define WIN_SAMP  400   // 200 ms
+#define THRESHOLD  50.0f // µV
+#define NOISE_FL   12.0f // µV repos
+
+float emg_rms(float *buf, int n) {
+    float s = 0;
+    for(int i=0; i&lt;n; i++) s += buf[i]*buf[i];
+    return sqrtf(s/n);
+}
+
+// Retourne 1 si intention détectée
+int detect_intent(float *ch1, float *ch2) {
+    float r1 = emg_rms(ch1, WIN_SAMP);
+    float r2 = emg_rms(ch2, WIN_SAMP);
+    return (r1 > THRESHOLD && r1/NOISE_FL > 3.0f &&
+            r2 > THRESHOLD && r2/NOISE_FL > 3.0f) ? 1 : 0;
+}
+
+// Boucle temps réel 1 kHz (FreeRTOS task)
+void emg_task(void *arg) {
+    while(1) {
+        emg_acquire(ch1_buf, ch2_buf, WIN_SAMP);
+        if(detect_intent(ch1_buf, ch2_buf))
+            xTaskNotify(assist_task, EV_INTENT, eSetBits);
+        vTaskDelay(pdMS_TO_TICKS(1));
+    }
+}</pre>
+          </div>
+
+          <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:.6rem;padding:.65rem">
+            <div style="color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:.35rem">🔬 Interfaces Neuronales Invasives (Recherche)</div>
+            <div style="color:var(--text-secondary);font-size:.72rem;line-height:1.55">
+              <b>ECoG :</b> Grille sous-durale — haute résolution spatiale, signal stable sur années.<br>
+              <b>Utah Array :</b> 96 microélectrodes intracorticales, enregistrement unitaire neurone unique.<br>
+              <b>Stentrode™ :</b> Endovasculaire (veine cérébrale), sans craniotomie — Synchron Inc.<br>
+              <b>Applications :</b> Paralysie complète (SLA, C2), contrôle par imagerie motrice pure.<br>
+              <b>Projets :</b> BrainGate2 (curseur, bras), Neuralink (N1 implant, 1024 électrodes).<br>
+              <span style="color:var(--warning-text);font-weight:600">⚠️ Réservé recherche IRB/CPP. Hors usage clinique courant.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="install-overlay" id="installOverlay">
+    <div class="install-dialog">
+      <div class="app-icon">EXO</div>
+      <h2>Installer HADJ ExoMed</h2>
+      <p>Installez l'application pour un acces rapide.</p>
+      <div class="platform-hint" id="platformHint"></div>
+      <div class="ios-instructions" id="iosInstructions">
+        <div class="step"><span class="step-num">1</span> Appuyez sur Partager</div>
+        <div class="step"><span class="step-num">2</span> Selectionnez "Sur l'ecran d'accueil"</div>
+        <div class="step"><span class="step-num">3</span> Appuyez sur "Ajouter"</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-cancel" onclick="closeInstallOverlay()">Plus tard</button>
+        <button class="btn-install" id="btnDoInstall" onclick="doInstall()">Installer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="api-key-prompt" id="apiKeyPrompt" style="display:none">
+    <div class="api-key-dialog">
+      <h2>Cle API Gemini requise</h2>
+      <p>Entrez votre cle API Gemini. Obtenez-la sur <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--link-color)">Google AI Studio</a>.</p>
+      <input type="password" id="apiKeyInput" placeholder="Entrez votre cle API...">
+      <button onclick="saveApiKey()" class="dialog-btn">Enregistrer</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { GoogleGenAI } from 'https://esm.sh/@google/genai@^1.34.0';
+
+    /* ========== THEME TOGGLE ========== */
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('exo_theme') || 'dark';
+    if (savedTheme === 'light') root.classList.add('light-mode');
+    updateThemeIcon();
+
+    function updateThemeIcon() {
+      const isLight = root.classList.contains('light-mode');
+      const icon = document.getElementById('themeIcon');
+      if (isLight) {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>';
+      } else {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>';
+      }
+    }
+
+    window.toggleTheme = () => {
+      root.classList.toggle('light-mode');
+      const isLight = root.classList.contains('light-mode');
+      localStorage.setItem('exo_theme', isLight ? 'light' : 'dark');
+      updateThemeIcon();
+      // Update meta theme-color
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isLight ? '#fef2f2' : '#B71C1C');
+      showToast(isLight ? 'Mode clair active' : 'Mode sombre active');
+    };
+
+    /* ========== PWA ========== */
+    let deferredPrompt = null;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    if (!isStandalone) document.getElementById('installBtn').classList.add('visible');
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').classList.add('visible'); });
+    window.addEventListener('appinstalled', () => { document.getElementById('installBtn').classList.remove('visible'); closeInstallOverlay(); showToast('Application installee!'); });
+    window.promptInstall = () => { if (isStandalone) { showToast("Deja installee"); return; } document.getElementById('installOverlay').classList.add('show'); };
+    window.doInstall = async () => { if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; } closeInstallOverlay(); };
+    window.closeInstallOverlay = () => document.getElementById('installOverlay').classList.remove('show');
+    if ('serviceWorker' in navigator) { try { const c="const C='hadj-exo-v2';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(x=>x.addAll(['/'])).then(()=>self.skipWaiting()));});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});"; navigator.serviceWorker.register(URL.createObjectURL(new Blob([c],{type:'application/javascript'}))).catch(()=>{}); } catch(e){} }
+
+    /* ========== TAB NAVIGATION ========== */
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    /* ========== STATE ========== */
+    const state = {
+      status:'IDLE', session:null, mediaStream:null,
+      audioContextIn:null, audioContextOut:null, nextStartTime:0,
+      activeSources:new Set(), frameInterval:null,
+      currentInputTranscription:'', currentOutputTranscription:'',
+      transcriptions:[], exoComponents:[], currentProject:null,
+      apiKey:localStorage.getItem('gemini_api_key'),
+      safetyChecks:[false,false,false,false,false,false,false,false,false,false],
+      patients:JSON.parse(localStorage.getItem('exo_patients')||'[]'),
+      selectedProtocol:null
+    };
+
+    const el = {
+      statusDot:document.getElementById('statusDot'),
+      statusText:document.getElementById('statusText'),
+      statusMessage:document.getElementById('statusMessage'),
+      video:document.getElementById('video'),
+      canvas:document.getElementById('canvas'),
+      videoContainer:document.getElementById('videoContainer'),
+      videoOverlay:document.getElementById('videoOverlay'),
+      visualizerCore:document.getElementById('visualizerCore'),
+      transcriptionMessages:document.getElementById('transcriptionMessages'),
+      toolsDisplay:document.getElementById('toolsDisplay'),
+      controlBtn:document.getElementById('controlBtn'),
+      btnText:document.getElementById('btnText'),
+      apiKeyPrompt:document.getElementById('apiKeyPrompt'),
+      apiKeyInput:document.getElementById('apiKeyInput'),
+      toast:document.getElementById('toast')
+    };
+
+    /* ========== TOAST ========== */
+    let toastTimeout;
+    function showToast(msg, isError) {
+      clearTimeout(toastTimeout);
+      el.toast.textContent = msg;
+      el.toast.className = 'toast' + (isError ? ' error' : '');
+      requestAnimationFrame(() => el.toast.classList.add('show'));
+      toastTimeout = setTimeout(() => el.toast.classList.remove('show'), 2500);
+    }
+
+    /* ========== COPY/DELETE ========== */
+    function formatConversation() {
+      if (!state.transcriptions.length) return '';
+      const lines = ['=== HADJ ExoMed Expert ===', 'Date: ' + new Date().toLocaleString('fr-FR'), ''];
+      state.transcriptions.forEach(e => { lines.push((e.role === 'user' ? 'Vous' : 'HADJ ExoMed') + ':'); lines.push(e.text); lines.push(''); });
+      return lines.join('\n');
+    }
+    window.copyAllConversation = async () => {
+      if (!state.transcriptions.length) { showToast('Aucune conversation', true); return; }
+      const text = formatConversation();
+      try { await navigator.clipboard.writeText(text); } catch(e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+      showToast('Conversation copiee');
+    };
+    window.deleteAllConversation = () => {
+      if (!state.transcriptions.length) { showToast('Aucune conversation', true); return; }
+      state.transcriptions = []; state.currentInputTranscription = ''; state.currentOutputTranscription = '';
+      updateTranscriptions(); showToast('Conversation supprimee');
+    };
+    window.copySingleMessage = async (text, btn) => {
+      try { await navigator.clipboard.writeText(text); } catch(e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+      btn.classList.add('copied'); btn.innerHTML = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+      showToast('Message copie');
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>'; }, 2000);
+    };
+
+    /* ========== AUDIO ========== */
+    function encode(bytes) { let b = ''; for (let i = 0; i < bytes.byteLength; i++) b += String.fromCharCode(bytes[i]); return btoa(b); }
+    function decode(b64) { const s = atob(b64), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+    async function decodeAudioData(data, ctx, sr, ch) { const d = new Int16Array(data.buffer), fc = d.length / ch, buf = ctx.createBuffer(ch, fc, sr); for (let c = 0; c < ch; c++) { const cd = buf.getChannelData(c); for (let i = 0; i < fc; i++) cd[i] = d[i * ch + c] / 32768.0; } return buf; }
+    function createPcmBlob(data) { const i16 = new Int16Array(data.length); for (let i = 0; i < data.length; i++) i16[i] = Math.max(-1, Math.min(1, data[i])) * 32767; return { data: encode(new Uint8Array(i16.buffer)), mimeType: 'audio/pcm;rate=16000' }; }
+    function blobToBase64(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); }); }
+
+    /* ========== UI ========== */
+    function updateStatus(s) {
+      state.status = s;
+      const labels = { IDLE:'INACTIF', CONNECTING:'CONNEXION', LISTENING:'ECOUTE', SPEAKING:'PARLE', ERROR:'ERREUR' };
+      el.statusText.textContent = labels[s] || s;
+      el.statusDot.classList.toggle('active', s !== 'IDLE');
+      el.statusMessage.className = 'status-message ' + s.toLowerCase();
+      el.statusMessage.textContent = { IDLE:'', CONNECTING:'Connexion...', LISTENING:'Je vous ecoute...', SPEAKING:'HADJ ExoMed parle...', ERROR:'Erreur' }[s] || '';
+      el.videoContainer.classList.toggle('active', s !== 'IDLE');
+      el.videoOverlay.style.display = s === 'IDLE' ? 'flex' : 'none';
+      el.visualizerCore.className = 'visualizer-core';
+      if (s === 'SPEAKING') el.visualizerCore.classList.add('speaking');
+      if (s === 'LISTENING') el.visualizerCore.classList.add('listening');
+    }
+
+    function updateTools() {
+      const h = [];
+      state.exoComponents.forEach(d => { h.push('<div class="tool-card sensor"><span>\u{1F527}</span><span>' + d.name + '</span><span style="color:var(--text-secondary)">(' + d.type + ')</span><span class="tool-close" onclick="removeComponent(\'' + d.id + '\')">\u2715</span></div>'); });
+      if (state.currentProject) { h.push('<div class="tool-card component"><span>\u{1F4BB}</span><span>' + state.currentProject.name + '</span><span class="tool-close" onclick="removeProject()">\u2715</span></div>'); }
+      el.toolsDisplay.innerHTML = h.join('');
+    }
+
+    function updateTranscriptions() {
+      const msgs = el.transcriptionMessages;
+      if (!state.transcriptions.length) {
+        msgs.innerHTML = '<div class="transcription-empty">La transcription apparaitra ici...</div><div class="exo-info"><h3>HADJ ExoMed Expert</h3><p style="color:var(--text-secondary);font-size:.75rem">Je peux vous aider avec :</p><ul><li>Conception biomecanique d\'exosquelettes</li><li>Actionneurs (moteurs, pneumatiques, SEA)</li><li>Capteurs (EMG, IMU, force/couple)</li><li>Algorithmes de controle (PID, impedance)</li><li>Analyse de la marche et readaptation</li><li>Normes de securite (ISO 13482, IEC 62304)</li><li>Systemes embarques temps reel</li><li>Conception mecanique</li><li>Interaction humain-robot</li><li>Programmation (C/C++, Python, ROS2)</li><li>Simulation (MATLAB, OpenSim, Gazebo)</li></ul></div>';
+        return;
+      }
+      let html = '';
+      for (let i = 0; i < state.transcriptions.length; i++) {
+        const e = state.transcriptions[i];
+        const safe = e.text.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        html += '<div class="transcription-entry ' + e.role + '"><div class="transcription-label">' + (e.role === 'user' ? 'Vous' : 'HADJ ExoMed') + '</div><div class="transcription-bubble">' + e.text + '<button class="bubble-copy-btn" onclick="copySingleMessage(\'' + safe + '\', this)" title="Copier"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div></div>';
+      }
+      msgs.innerHTML = html;
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    window.removeComponent = (id) => { state.exoComponents = state.exoComponents.filter(d => d.id !== id); updateTools(); };
+    window.removeProject = () => { state.currentProject = null; updateTools(); };
+
+    /* ========== CALCULATORS ========== */
+    window.calculateTorque = () => {
+      const mass = parseFloat(document.getElementById('calcMass').value) || 75;
+      const joint = document.getElementById('calcJoint').value;
+      const angle = parseFloat(document.getElementById('calcAngle').value) || 60;
+      const speed = parseFloat(document.getElementById('calcSpeed').value) || 90;
+      const assist = parseFloat(document.getElementById('calcAssist').value) || 0.7;
+      const safety = parseFloat(document.getElementById('calcSafety').value) || 2.0;
+      const g = 9.81;
+      const segLengths = { hip: 0.53, knee: 0.43, ankle: 0.06, shoulder: 0.30, elbow: 0.25 };
+      const segMassRatios = { hip: 0.10, knee: 0.0465, ankle: 0.0145, shoulder: 0.05, elbow: 0.02 };
+      const L = segLengths[joint] * mass * 0.01 / (mass * 0.01);
+      const segMass = mass * segMassRatios[joint];
+      const angleRad = angle * Math.PI / 180;
+      const gravityTorque = segMass * g * (L / 2) * Math.sin(angleRad);
+      const inertia = segMass * (L * L) / 3;
+      const angSpeedRad = speed * Math.PI / 180;
+      const dynamicTorque = inertia * angSpeedRad;
+      const totalTorque = (gravityTorque + dynamicTorque) * assist * safety;
+      const power = totalTorque * angSpeedRad;
+      const jointNames = { hip: 'Hanche', knee: 'Genou', ankle: 'Cheville', shoulder: 'Epaule', elbow: 'Coude' };
+      const resultEl = document.getElementById('torqueResult');
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = '<div style="margin-bottom:.3rem"><span class="label">Articulation:</span> <span class="value">' + jointNames[joint] + '</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Couple statique (gravite):</span> <span class="value">' + gravityTorque.toFixed(1) + ' Nm</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Couple dynamique (acceleration):</span> <span class="value">' + dynamicTorque.toFixed(1) + ' Nm</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Couple total requis (avec assistance ' + (assist*100) + '%):</span> <span class="value">' + (totalTorque / safety).toFixed(1) + ' Nm</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Couple dimensionne (securite ' + safety + 'x):</span> <span class="value" style="font-size:1.2rem">' + totalTorque.toFixed(1) + ' Nm</span></div>' +
+        '<div><span class="label">Puissance requise:</span> <span class="value">' + power.toFixed(1) + ' W</span></div>';
+    };
+
+    window.calculatePower = () => {
+      const V = parseFloat(document.getElementById('calcVoltage').value) || 24;
+      const Ah = parseFloat(document.getElementById('calcCapacity').value) || 10;
+      const motors = parseInt(document.getElementById('calcMotors').value) || 4;
+      const motorW = parseFloat(document.getElementById('calcMotorPower').value) || 50;
+      const duty = parseFloat(document.getElementById('calcDuty').value) / 100 || 0.6;
+      const elecW = parseFloat(document.getElementById('calcElecPower').value) || 15;
+      const totalWh = V * Ah;
+      const motorPowerTotal = motors * motorW * duty;
+      const totalPower = motorPowerTotal + elecW;
+      const autonomyH = totalWh / totalPower;
+      const autonomyMin = autonomyH * 60;
+      const resultEl = document.getElementById('powerResult');
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = '<div style="margin-bottom:.3rem"><span class="label">Energie totale batterie:</span> <span class="value">' + totalWh + ' Wh</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Puissance moteurs:</span> <span class="value">' + motorPowerTotal.toFixed(0) + ' W</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Puissance totale:</span> <span class="value">' + totalPower.toFixed(0) + ' W</span></div>' +
+        '<div><span class="label">Autonomie estimee:</span> <span class="value" style="font-size:1.2rem">' + autonomyH.toFixed(1) + ' h (' + autonomyMin.toFixed(0) + ' min)</span></div>';
+    };
+
+    window.calculateGait = () => {
+      const height = parseFloat(document.getElementById('calcHeight').value) / 100 || 1.75;
+      const speed = parseFloat(document.getElementById('calcWalkSpeed').value) || 1.2;
+      const cadence = parseFloat(document.getElementById('calcCadence').value) || 100;
+      const pathology = document.getElementById('calcPathology').value;
+      const stepLength = speed * 60 / cadence;
+      const strideLength = stepLength * 2;
+      const cycleDuration = 60 / cadence * 2;
+      const stepWidth = 0.08 * height;
+      const energyCost = pathology === 'normal' ? 3.3 : (pathology === 'stroke' ? 5.5 : (pathology === 'sci_p' ? 6.0 : 4.5));
+      const metCost = energyCost * speed;
+      const pathologyNames = { normal: 'Normal', stroke: 'AVC', sci: 'Lesion medullaire', ms: 'Sclerose en plaques', parkinson: 'Parkinson', cp: 'Paralysie cerebrale' };
+      const resultEl = document.getElementById('gaitResult');
+      resultEl.style.display = 'block';
+      resultEl.innerHTML = '<div style="margin-bottom:.3rem"><span class="label">Longueur de pas:</span> <span class="value">' + stepLength.toFixed(2) + ' m</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Longueur de foul\u00e9e:</span> <span class="value">' + strideLength.toFixed(2) + ' m</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Duree du cycle:</span> <span class="value">' + cycleDuration.toFixed(2) + ' s</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Largeur de pas:</span> <span class="value">' + (stepWidth * 100).toFixed(1) + ' cm</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Cout energetique:</span> <span class="value">' + energyCost.toFixed(1) + ' ml O2/kg/min</span></div>' +
+        '<div><span class="label">MET:</span> <span class="value">' + metCost.toFixed(1) + '</span> <span style="color:var(--text-muted);font-size:.7rem">(' + pathologyNames[pathology] + ')</span></div>';
+    };
+
+    /* ========== SAFETY CHECKLIST ========== */
+    window.toggleCheck = (el, idx) => {
+      state.safetyChecks[idx] = !state.safetyChecks[idx];
+      el.classList.toggle('checked', state.safetyChecks[idx]);
+      el.querySelector('.check-icon').innerHTML = state.safetyChecks[idx] ? '&#9745;' : '&#9744;';
+    };
+
+    window.evaluateSafety = () => {
+      const count = state.safetyChecks.filter(Boolean).length;
+      const total = state.safetyChecks.length;
+      const pct = Math.round(count / total * 100);
+      const scoreEl = document.getElementById('safetyScore');
+      scoreEl.style.display = 'block';
+      scoreEl.className = 'check-score';
+      if (pct < 70) { scoreEl.classList.add('danger'); scoreEl.textContent = '\u26A0\uFE0F ' + pct + '% - NON CONFORME - Seance interdite (' + count + '/' + total + ')'; }
+      else if (pct < 100) { scoreEl.classList.add('warning'); scoreEl.textContent = '\u26A0\uFE0F ' + pct + '% - ATTENTION - Verifier les elements manquants (' + count + '/' + total + ')'; }
+      else { scoreEl.classList.add('safe'); scoreEl.textContent = '\u2705 ' + pct + '% - CONFORME - Seance autorisee (' + count + '/' + total + ')'; }
+    };
+
+    window.exportSafetyReport = () => {
+      const items = ['Verification mecanique', 'Verification electrique', 'Limites de couple', 'Calibration capteurs', 'Ajustement patient', 'Communication', 'Environnement', 'Consentement patient', 'Personnel forme', 'Verification logicielle'];
+      let report = '=== RAPPORT DE SECURITE EXOSQUELETTE ===\n';
+      report += 'Date: ' + new Date().toLocaleString('fr-FR') + '\n\n';
+      for (let i = 0; i < items.length; i++) {
+        report += (state.safetyChecks[i] ? '[X]' : '[ ]') + ' ' + items[i] + '\n';
+      }
+      const count = state.safetyChecks.filter(Boolean).length;
+      report += '\nScore: ' + count + '/' + items.length + ' (' + Math.round(count / items.length * 100) + '%)\n';
+      report += count === items.length ? 'Statut: CONFORME - Seance autorisee' : 'Statut: NON CONFORME - Verification requise';
+      const blob = new Blob([report], { type: 'text/plain' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rapport_securite_' + new Date().toISOString().slice(0, 10) + '.txt'; a.click();
+      showToast('Rapport exporte');
+    };
+
+    /* ========== PROTOCOLS ========== */
+    const protocols = [
+      { id: 'cpm', name: 'Passif Continu (CPM)', desc: 'Mouvement passif continu pour recuperation post-operatoire. Amplitude progressive.', tags: ['Post-op', 'Passif', 'Genou'], intensity: 'Faible', duration: '20-30 min', frequency: '2-3x/jour', phases: ['J0-J3: 0-60 deg', 'J3-J7: 0-90 deg', 'J7+: 0-120 deg'], contraindications: 'Fracture instable, infection, DVT' },
+      { id: 'active_assist', name: 'Actif-Assiste', desc: 'Le patient initie le mouvement, l\'exosquelette assiste selon le ratio configure.', tags: ['AVC', 'Actif', 'Reeducation'], intensity: 'Moderee', duration: '30-45 min', frequency: '3-5x/semaine', phases: ['Phase 1: Ratio 90% assistance', 'Phase 2: Ratio 70% assistance', 'Phase 3: Ratio 50% assistance', 'Phase 4: Ratio 30% assistance'], contraindications: 'Spasticite severe, douleur aigue' },
+      { id: 'gait_training', name: 'Entrainement de Marche', desc: 'Reeducation de la marche sur tapis ou au sol avec assistance adaptee.', tags: ['Marche', 'AVC', 'SCI'], intensity: 'Moderee-Elevee', duration: '30-60 min', frequency: '3-5x/semaine', phases: ['Phase 1: Bareau parallele + exo', 'Phase 2: Deambulateur + exo', 'Phase 3: Canne + exo', 'Phase 4: Exo seul'], contraindications: 'Instabilite cardiovasculaire, osteoporose severe' },
+      { id: 'resistive', name: 'Contre Resistance', desc: 'L\'exosquelette oppose une resistance au mouvement pour renforcement musculaire.', tags: ['Renforcement', 'Resistif', 'Force'], intensity: 'Elevee', duration: '20-30 min', frequency: '2-3x/semaine', phases: ['Phase 1: Resistance 20% couple max', 'Phase 2: Resistance 40%', 'Phase 3: Resistance 60%', 'Phase 4: Resistance 80%'], contraindications: 'Fatigue excessive, douleur articulaire' },
+      { id: 'balance', name: 'Equilibre et Stabilite', desc: 'Perturbations controlees pour ameliorer l\'equilibre et la proprioception.', tags: ['Equilibre', 'Proprioception', 'Chute'], intensity: 'Moderee', duration: '20-30 min', frequency: '3-5x/semaine', phases: ['Phase 1: Support statique', 'Phase 2: Perturbations legeres', 'Phase 3: Perturbations moderees', 'Phase 4: Taches fonctionnelles'], contraindications: 'Vertiges, instabilite orthostatique' },
+      { id: 'ankle_rehab', name: 'Readaptation Cheville', desc: 'Protocole specifique pour la cheville: flexion dorsale, plantaire, inversion/eversion.', tags: ['Cheville', 'Pied', 'Neurologique'], intensity: 'Faible-Moderee', duration: '20-30 min', frequency: '3-5x/semaine', phases: ['Phase 1: Mobilisation passive', 'Phase 2: Actif-assiste', 'Phase 3: Actif libre', 'Phase 4: Fonctionnel (marche)'], contraindications: 'Fracture recente, arthrodese' }
+    ];
+
+    function renderProtocols() {
+      const grid = document.getElementById('protocolGrid');
+      grid.innerHTML = protocols.map(p => '<div class="protocol-card' + (state.selectedProtocol === p.id ? ' selected' : '') + '" onclick="selectProtocol(\'' + p.id + '\')"><h4>' + p.name + '</h4><p>' + p.desc + '</p>' + p.tags.map(t => '<span class="tag">' + t + '</span>').join('') + '</div>').join('');
+    }
+
+    window.selectProtocol = (id) => {
+      state.selectedProtocol = id;
+      const p = protocols.find(x => x.id === id);
+      renderProtocols();
+      const detail = document.getElementById('protocolDetail');
+      detail.style.display = 'block';
+      detail.innerHTML = '<div style="margin-bottom:.3rem"><span class="label">Protocole:</span> <span class="value">' + p.name + '</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Intensite:</span> <span class="value">' + p.intensity + '</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Duree:</span> <span class="value">' + p.duration + '</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Frequence:</span> <span class="value">' + p.frequency + '</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Phases:</span><br>' + p.phases.map(ph => '<span style="color:var(--text-secondary);font-size:.75rem">\u2022 ' + ph + '</span>').join('<br>') + '</div>' +
+        '<div><span class="label">Contre-indications:</span> <span style="color:var(--contraindication-color);font-size:.75rem">' + p.contraindications + '</span></div>';
+    };
+
+    /* ========== COMPARISON ========== */
+    const compareData = {
+      motors: {
+        headers: ['Parametre', 'Maxon EC-i 40', 'Dynamixel XM430', 'Muscle McKibben', 'SEA custom'],
+        rows: [
+          ['Type', 'BLDC', 'Servo intelligent', 'Pneumatique', 'Elastique serie'],
+          ['Couple continu (Nm)', '0.12', '2.5', '5-15', '0.5-5 (ressort)'],
+          ['Couple pic (Nm)', '0.38', '4.1', '30', 'Variable'],
+          ['Vitesse max', '8200 tr/min', '61 tr/min', 'N/A', 'Selon moteur'],
+          ['Poids (g)', '110', '82', '50-200', '200-500'],
+          ['Bande passante', 'Tres haute', 'Moyenne', 'Basse', 'Haute'],
+          ['Resolution', 'Encodeur 1024ppr', '12 bits', 'Continue', 'Encodeur + ressort'],
+          ['Controle', 'FOC / CAN', 'Dynamixel Protocol', 'Valve proportionnelle', 'Impedance variable'],
+          ['Biocompatibilite', 'A verifier', 'A verifier', 'Bon (souple)', 'Bon (compliant)'],
+          ['Cout estime', '300-600 EUR', '250-400 EUR', '50-200 EUR', '200-800 EUR'],
+          ['Utilisation', 'Genou, cheville', 'Bras, main', 'Hanche, genou', 'Toutes articulations']
+        ]
+      },
+      sensors: {
+        headers: ['Parametre', 'MyoWare 2.0', 'Delsys Trigno', 'OTB Duel', 'OpenBCI Cyton'],
+        rows: [
+          ['Type', 'Surface analogique', 'Surface clinique', 'Surface mini', 'EEG/EMG'],
+          ['Canaux', '1', '16', '2', '8-16'],
+          ['Resolution', '10 bits', '16 bits', '16 bits', '24 bits'],
+          ['Sampling rate', 'Variable', '2000 Hz', '2000 Hz', '250 Hz'],
+          ['Filtre integre', 'Passe-bande', 'Complet', 'Passe-bande', 'Configurable'],
+          ['Sans fil', 'Non (cable)', 'Oui (Bluetooth)', 'Oui (BLE)', 'Oui (BLE)'],
+          ['Portabilite', 'Tres bonne', 'Moyenne', 'Tres bonne', 'Bonne'],
+          ['Utilisation', 'Prototypage', 'Clinique/recherche', 'Wearable', 'Recherche BCI'],
+          ['Cout estime', '30-50 EUR', '15000-30000 EUR', '500-1000 EUR', '500-1000 EUR']
+        ]
+      },
+      imu: {
+        headers: ['Parametre', 'MPU-6050', 'BNO055', 'Xsens MTi-3', 'ICM-42688-P'],
+        rows: [
+          ['Axes', '6 (accel+gyro)', '9 (9DOF fusion)', '9 (9DOF fusion)', '6 (accel+gyro)'],
+          ['Fusion integree', 'Non', 'Oui (32 bits)', 'Oui (Kalman)', 'Non'],
+          ['Resolution accel', '16 bits', '14 bits', '16 bits', '16 bits'],
+          ['Resolution gyro', '16 bits', '16 bits', '16 bits', '20 bits'],
+          ['Interface', 'I2C', 'I2C/UART', 'UART/SPI', 'I2C/SPI'],
+          ['Derive gyro', 'Elevee', 'Faible', 'Tres faible', 'Moyenne'],
+          ['Taille', '4x4mm', '9.5x13mm', '12x12mm', '2.5x3mm'],
+          ['Utilisation', 'Prototypage', 'Exosquelette', 'Clinique/recherche', 'Wearable compact'],
+          ['Cout estime', '2-5 EUR', '30-50 EUR', '300-800 EUR', '5-10 EUR']
+        ]
+      },
+      batteries: {
+        headers: ['Parametre', 'Li-Po 24V 10Ah', 'Li-Ion 36V 5Ah', 'LiFePO4 24V 20Ah', 'Li-Po 48V 6Ah'],
+        rows: [
+          ['Energie (Wh)', '240', '180', '480', '288'],
+          ['Poids (g)', '800', '1200', '3500', '1500'],
+          ['Densite (Wh/kg)', '300', '150', '137', '192'],
+          ['Tension nominale', '22.2V', '36V', '25.6V', '44.4V'],
+          ['Cycles de vie', '300-500', '500-800', '2000+', '300-500'],
+          ['Securite', 'Moyenne', 'Bonne', 'Tres bonne', 'Moyenne'],
+          ['Cout estime', '80-150 EUR', '150-300 EUR', '400-800 EUR', '200-400 EUR'],
+          ['Utilisation', 'Prototypage', 'Velo electrique', 'Medical securise', 'Haute puissance']
+        ]
+      },
+      mcu: {
+        headers: ['Parametre', 'STM32F407', 'STM32H743', 'Raspberry Pi 4', 'NVIDIA Jetson Nano'],
+        rows: [
+          ['Coeur', 'Cortex-M4 168MHz', 'Cortex-M7 480MHz', 'Cortex-A72 4×1.5GHz', 'Cortex-A57 4×1.43GHz'],
+          ['RAM', '192 KB', '1 MB', '4 GB LPDDR4', '4 GB LPDDR4'],
+          ['FPU', 'Oui (simple)', 'Oui (double)', 'Oui', 'Oui + GPU 128 CUDA'],
+          ['OS temps reel', 'FreeRTOS', 'FreeRTOS / ThreadX', 'Linux RT (preempt)', 'Linux / ROS2'],
+          ['Latence boucle', '<1 ms', '<0.5 ms', '1-5 ms (RT patch)', '2-10 ms'],
+          ['Interfaces', 'CAN, SPI, I2C, UART', 'CAN, EtherCAT, SPI', 'USB, Ethernet, GPIO', 'CSI, USB, Ethernet, GPIO'],
+          ['Consommation', '0.1-0.5W', '0.2-1W', '3-8W', '5-10W'],
+          ['Cout estime', '15-30 EUR', '25-60 EUR', '35-80 EUR', '99-150 EUR'],
+          ['Utilisation', 'Boucle controle 1kHz', 'Temps reel haute perf', 'ROS2 superviseur', 'IA embarquee / vision']
+        ]
+      },
+      linear: {
+        headers: ['Parametre', 'Verin elec Firgelli', 'Verin pneu SMC', 'Muscle McKibben', 'Actionneur Liko'],
+        rows: [
+          ['Type', 'Electrique lineaire', 'Pneumatique lineaire', 'Pneumatique tisse', 'Hydraulique compact'],
+          ['Force max (N)', '200-2000', '500-10000', '200-3000', '1000-5000'],
+          ['Course (mm)', '50-500', '10-1000', '10-30% L0', '50-300'],
+          ['Vitesse (mm/s)', '10-100', '100-2000', '100-500', '5-50'],
+          ['Poids (kg)', '0.3-2', '0.2-5', '0.1-0.5', '1-5'],
+          ['Compliance', 'Rigide', 'Variable', 'Naturellement souple', 'Rigide'],
+          ['Bruit', 'Faible', 'Eleve', 'Nul', 'Faible'],
+          ['Cout estime', '80-400 EUR', '50-300 EUR', '20-200 EUR', '500-2000 EUR'],
+          ['Utilisation', 'Membres sup, reglage', 'Assistance rapide', 'Hanche, coude souple', 'Applications lourdes']
+        ]
+      }
+    };
+
+    window.updateComparison = () => {
+      const cat = document.getElementById('compareCategory').value;
+      const data = compareData[cat];
+      let html = '<table class="compare-table"><thead><tr>';
+      data.headers.forEach(h => { html += '<th>' + h + '</th>'; });
+      html += '</tr></thead><tbody>';
+      data.rows.forEach(row => {
+        html += '<tr>';
+        row.forEach((cell, i) => { html += '<td' + (i === 0 ? ' class="highlight"' : '') + '>' + cell + '</td>'; });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+      document.getElementById('compareTable').innerHTML = html;
+    };
+
+    /* ========== PATIENT RECORDS ========== */
+    function renderPatients() {
+      const list = document.getElementById('patientList');
+      if (!state.patients.length) { list.innerHTML = ''; return; }
+      const pathologyNames = { stroke: 'AVC', sci_t: 'Tetraplegie', sci_p: 'Paraplegie', ms: 'Sclerose en plaques', parkinson: 'Parkinson', cp: 'Paralysie cerebrale', tbi: 'Traumatisme cranien', other: 'Autre' };
+      list.innerHTML = '<h4 style="color:var(--accent);font-size:.8rem;margin-bottom:.4rem">Patients enregistres</h4>' +
+        state.patients.map((p, i) => '<div class="patient-card"><h4>' + p.firstName + ' ' + p.name + '</h4><div class="meta"><span class="meta-item">' + p.age + ' ans</span><span class="meta-item">' + p.sex + '</span><span class="meta-item">' + p.height + 'cm / ' + p.weight + 'kg</span><span class="meta-item">' + (pathologyNames[p.pathology] || 'N/A') + '</span>' + (p.asia ? '<span class="meta-item">ASIA ' + p.asia + '</span>' : '') + '</div>' + (p.notes ? '<p style="font-size:.7rem;color:var(--text-muted);margin-top:.2rem">' + p.notes + '</p>' : '') + '<button class="action-btn delete" style="margin-top:.3rem" onclick="deletePatient(' + i + ')">Supprimer</button></div>').join('');
+    }
+
+    window.savePatient = () => {
+      const name = document.getElementById('patientName').value.trim();
+      const firstName = document.getElementById('patientFirstName').value.trim();
+      if (!name || !firstName) { showToast('Nom et prenom requis', true); return; }
+      const patient = {
+        name, firstName,
+        age: document.getElementById('patientAge').value || '',
+        sex: document.getElementById('patientSex').value,
+        height: document.getElementById('patientHeight').value || '',
+        weight: document.getElementById('patientWeight').value || '',
+        pathology: document.getElementById('patientPathology').value,
+        asia: document.getElementById('patientAsia').value,
+        notes: document.getElementById('patientNotes').value,
+        date: new Date().toISOString()
+      };
+      state.patients.push(patient);
+      localStorage.setItem('exo_patients', JSON.stringify(state.patients));
+      document.getElementById('patientName').value = '';
+      document.getElementById('patientFirstName').value = '';
+      document.getElementById('patientAge').value = '';
+      document.getElementById('patientHeight').value = '';
+      document.getElementById('patientWeight').value = '';
+      document.getElementById('patientNotes').value = '';
+      renderPatients();
+      showToast('Patient enregistre');
+    };
+
+    window.deletePatient = (idx) => {
+      state.patients.splice(idx, 1);
+      localStorage.setItem('exo_patients', JSON.stringify(state.patients));
+      renderPatients();
+      showToast('Patient supprime');
+    };
+
+    /* ========== BOM ========== */
+    const bomData = {
+      lower: [
+        { category: 'Actionneurs', item: 'Moteur BLDC Maxon EC-i 40', qty: 4, unit: 'pcs', estCost: 400 },
+        { category: 'Actionneurs', item: 'Encodeur incremental 1024ppr', qty: 4, unit: 'pcs', estCost: 80 },
+        { category: 'Actionneurs', item: 'ESC 50A BLDC', qty: 4, unit: 'pcs', estCost: 120 },
+        { category: 'Capteurs', item: 'IMU BNO055', qty: 4, unit: 'pcs', estCost: 160 },
+        { category: 'Capteurs', item: 'Capteur force ATI Mini40', qty: 2, unit: 'pcs', estCost: 8000 },
+        { category: 'Capteurs', item: 'Capteur EMG MyoWare', qty: 4, unit: 'pcs', estCost: 160 },
+        { category: 'Capteurs', item: 'Semelles pression Tekscan', qty: 1, unit: 'paire', estCost: 2000 },
+        { category: 'Electronique', item: 'STM32F407 Discovery', qty: 1, unit: 'pcs', estCost: 30 },
+        { category: 'Electronique', item: 'Carte interface capteurs', qty: 1, unit: 'pcs', estCost: 150 },
+        { category: 'Electronique', item: 'Module CAN bus', qty: 2, unit: 'pcs', estCost: 40 },
+        { category: 'Alimentation', item: 'Batterie Li-Po 24V 10Ah', qty: 1, unit: 'pcs', estCost: 120 },
+        { category: 'Alimentation', item: 'Chargeur 24V 3A', qty: 1, unit: 'pcs', estCost: 40 },
+        { category: 'Mecanique', item: 'Profil\u00e9s carbone T700', qty: 8, unit: 'pcs', estCost: 400 },
+        { category: 'Mecanique', item: 'Roulements lineaires', qty: 12, unit: 'pcs', estCost: 180 },
+        { category: 'Mecanique', item: 'Axes inox', qty: 8, unit: 'pcs', estCost: 80 },
+        { category: 'Mecanique', item: 'Ressorts SEA', qty: 4, unit: 'pcs', estCost: 200 },
+        { category: 'Mecanique', item: 'Sangles et velcro', qty: 1, unit: 'lot', estCost: 50 },
+        { category: 'Mecanique', item: 'Visserie inox', qty: 1, unit: 'lot', estCost: 30 },
+        { category: 'Logiciel', item: 'Licence ROS2 (gratuit)', qty: 1, unit: '-', estCost: 0 },
+        { category: 'Logiciel', item: 'Licence MATLAB (optionnel)', qty: 1, unit: 'an', estCost: 500 }
+      ],
+      knee: [
+        { category: 'Actionneurs', item: 'Moteur BLDC Maxon EC-i 40', qty: 1, unit: 'pcs', estCost: 400 },
+        { category: 'Actionneurs', item: 'Encodeur 1024ppr', qty: 1, unit: 'pcs', estCost: 80 },
+        { category: 'Actionneurs', item: 'ESC 50A BLDC', qty: 1, unit: 'pcs', estCost: 30 },
+        { category: 'Capteurs', item: 'IMU BNO055', qty: 2, unit: 'pcs', estCost: 80 },
+        { category: 'Capteurs', item: 'EMG MyoWare', qty: 2, unit: 'pcs', estCost: 80 },
+        { category: 'Electronique', item: 'STM32F407', qty: 1, unit: 'pcs', estCost: 30 },
+        { category: 'Alimentation', item: 'Batterie 24V 5Ah', qty: 1, unit: 'pcs', estCost: 60 },
+        { category: 'Mecanique', item: 'Structure carbone', qty: 4, unit: 'pcs', estCost: 200 },
+        { category: 'Mecanique', item: 'Roulements + axes', qty: 4, unit: 'pcs', estCost: 80 },
+        { category: 'Mecanique', item: 'Sangles', qty: 1, unit: 'lot', estCost: 30 }
+      ],
+      ankle: [
+        { category: 'Actionneurs', item: 'Moteur BLDC compact', qty: 1, unit: 'pcs', estCost: 250 },
+        { category: 'Actionneurs', item: 'Encodeur', qty: 1, unit: 'pcs', estCost: 60 },
+        { category: 'Capteurs', item: 'IMU', qty: 1, unit: 'pcs', estCost: 40 },
+        { category: 'Capteurs', item: 'EMG jumeaux', qty: 2, unit: 'pcs', estCost: 80 },
+        { category: 'Electronique', item: 'STM32', qty: 1, unit: 'pcs', estCost: 20 },
+        { category: 'Alimentation', item: 'Batterie 12V 3Ah', qty: 1, unit: 'pcs', estCost: 30 },
+        { category: 'Mecanique', item: 'Structure + semelle', qty: 1, unit: 'lot', estCost: 150 }
+      ],
+      upper: [
+        { category: 'Actionneurs', item: 'Servomoteur Dynamixel XM430', qty: 3, unit: 'pcs', estCost: 900 },
+        { category: 'Capteurs', item: 'EMG bras (biceps/triceps)', qty: 4, unit: 'pcs', estCost: 160 },
+        { category: 'Capteurs', item: 'IMU', qty: 3, unit: 'pcs', estCost: 120 },
+        { category: 'Electronique', item: 'STM32F407', qty: 1, unit: 'pcs', estCost: 30 },
+        { category: 'Alimentation', item: 'Batterie 12V 5Ah', qty: 1, unit: 'pcs', estCost: 50 },
+        { category: 'Mecanique', item: 'Structure carbone legere', qty: 6, unit: 'pcs', estCost: 300 }
+      ],
+      hand: [
+        { category: 'Actionneurs', item: 'Servomoteurs mini (doigts)', qty: 5, unit: 'pcs', estCost: 250 },
+        { category: 'Actionneurs', item: 'Cables Bowden', qty: 10, unit: 'pcs', estCost: 50 },
+        { category: 'Capteurs', item: 'EMG avant-bras', qty: 2, unit: 'pcs', estCost: 80 },
+        { category: 'Capteurs', item: 'Flex sensors', qty: 5, unit: 'pcs', estCost: 50 },
+        { category: 'Electronique', item: 'Arduino Nano', qty: 1, unit: 'pcs', estCost: 10 },
+        { category: 'Mecanique', item: 'Impression 3D (doigts)', qty: 1, unit: 'lot', estCost: 100 },
+        { category: 'Alimentation', item: 'Batterie 7.4V 2Ah', qty: 1, unit: 'pcs', estCost: 20 }
+      ]
+    };
+
+    window.generateBOM = () => {
+      const type = document.getElementById('bomType').value;
+      const data = bomData[type];
+      let html = '<table class="compare-table"><thead><tr><th>Categorie</th><th>Composant</th><th>Qt\u00e9</th><th>Unit\u00e9</th><th>Co\u00fbt est. (EUR)</th></tr></thead><tbody>';
+      let totalCost = 0;
+      let totalItems = 0;
+      data.forEach(row => {
+        html += '<tr><td class="highlight">' + row.category + '</td><td>' + row.item + '</td><td>' + row.qty + '</td><td>' + row.unit + '</td><td>' + row.estCost + '</td></tr>';
+        totalCost += row.estCost;
+        totalItems += row.qty;
+      });
+      html += '</tbody></table>';
+      document.getElementById('bomTable').innerHTML = html;
+      const summary = document.getElementById('bomSummary');
+      summary.style.display = 'block';
+      summary.innerHTML = '<div style="margin-bottom:.3rem"><span class="label">Nombre de lignes:</span> <span class="value">' + data.length + '</span></div>' +
+        '<div style="margin-bottom:.3rem"><span class="label">Nombre total de pieces:</span> <span class="value">' + totalItems + '</span></div>' +
+        '<div><span class="label">Co\u00fbt total estim\u00e9:</span> <span class="value" style="font-size:1.2rem">' + totalCost.toLocaleString('fr-FR') + ' EUR</span> <span style="color:var(--text-muted);font-size:.7rem">(hors main d\'oeuvre)</span></div>';
+    };
+
+    window.exportBOM = () => {
+      const type = document.getElementById('bomType').value;
+      const data = bomData[type];
+      let csv = 'Categorie,Composant,Quantite,Unite,Cout_estime_EUR\n';
+      data.forEach(r => { csv += r.category + ',' + r.item + ',' + r.qty + ',' + r.unit + ',' + r.estCost + '\n'; });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nomenclature_' + type + '.csv'; a.click();
+      showToast('Nomenclature exportee (CSV)');
+    };
+
+    /* ========== FUNCTION CALL HANDLER ========== */
+    async function handleFunctionCall(fc) {
+      if (fc.name === 'listExoComponents') {
+        const comps = [
+          { id:'1', name:'Moteur BLDC Maxon EC-i 40', type:'Actionneur rotatif' },
+          { id:'2', name:'Servomoteur Dynamixel XM430', type:'Actionneur intelligent' },
+          { id:'3', name:'Muscle McKibben pneumatique', type:'Actionneur pneumatique' },
+          { id:'4', name:'Capteur EMG MyoWare', type:'Signal musculaire' },
+          { id:'5', name:'IMU BNO055 (9 axes)', type:'Orientation/acceleration' },
+          { id:'6', name:'Capteur force ATI Mini40', type:'Force/couple 6 axes' },
+          { id:'7', name:'Encodeur incremental 1024ppr', type:'Position angulaire' },
+          { id:'8', name:'Potentiometre articulation', type:'Angle de joint' },
+          { id:'9', name:'STM32F407 (168MHz)', type:'Microcontroleur temps reel' },
+          { id:'10', name:'ESC 50A BLDC', type:'Commande moteur' },
+          { id:'11', name:'Batterie Li-Po 24V 10Ah', type:'Alimentation' },
+          { id:'12', name:'Structure carbone T700', type:'Chassis leger' },
+          { id:'13', name:'Joint hanche 3 DDL', type:'Articulation complexe' },
+          { id:'14', name:'SEA ressort + encodeur', type:'Actionneur elastique serie' },
+          { id:'15', name:'Interface ROS2 Humble', type:'Communication robotique' }
+        ];
+        state.exoComponents = comps; updateTools();
+        return { status: 'success', components: comps };
+      }
+      if (fc.name === 'createExoProject') {
+        const pname = fc.args.name || 'ProjetExoMed';
+        const pdesc = fc.args.description || 'Controleur exosquelette medical';
+        const proj = { id: Math.random().toString(36).substr(2, 5), name: pname, description: pdesc, code: '/**\n * ' + pname + '\n * ' + pdesc + '\n */\n\n#include <stdio.h>\n#include <math.h>\n#include <stdint.h>\n\n#define SAMPLE_RATE_HZ 1000\n#define SAFETY_TORQUE_MAX 40.0f\n\ntypedef struct { float kp, ki, kd; float integral; float prev_error; float limit; } PID;\n\ntypedef struct { float stiffness; float damping; } Impedance;\n\ntypedef struct { float angle; float velocity; float torque; } Joint;\n\nfloat pid_compute(PID* p, float err, float dt) {\n    p->integral += err * dt;\n    if (p->integral > p->limit) p->integral = p->limit;\n    if (p->integral < -p->limit) p->integral = -p->limit;\n    float d = (err - p->prev_error) / dt;\n    p->prev_error = err;\n    float out = p->kp * err + p->ki * p->integral + p->kd * d;\n    if (out > p->limit) out = p->limit;\n    if (out < -p->limit) out = -p->limit;\n    return out;\n}\n\nfloat impedance(Impedance* imp, Joint* j, float desired) {\n    float err = desired - j->angle;\n    float tau = imp->stiffness * err - imp->damping * j->velocity;\n    if (tau > SAFETY_TORQUE_MAX) tau = SAFETY_TORQUE_MAX;\n    if (tau < -SAFETY_TORQUE_MAX) tau = -SAFETY_TORQUE_MAX;\n    return tau;\n}\n\nint main(void) {\n    PID pid = {50, 5, 2, 0, 0, SAFETY_TORQUE_MAX};\n    Impedance imp = {100, 5};\n    Joint knee = {0};\n    float desired = 0.5f;\n    float dt = 1.0f / SAMPLE_RATE_HZ;\n    printf("=== Controleur Exosquelette ===\\\\n");\n    for (int i = 0; i < 1000; i++) {\n        float tau = impedance(&imp, &knee, desired);\n        float err = desired - knee.angle;\n        float out = pid_compute(&pid, err, dt);\n        if (fabsf(knee.torque) > SAFETY_TORQUE_MAX * 1.1f) {\n            printf("ALERTE SECURITE!\\\\n");\n            tau = 0.0f;\n        }\n    }\n    printf("=== Arret ===\\\\n");\n    return 0;\n}' };
+        state.currentProject = proj; updateTools();
+        return { status: 'success', message: 'Projet "' + pname + '" cree', code: proj.code };
+      }
+      if (fc.name === 'getExoDocumentation') {
+        const topic = fc.args.topic || 'general';
+        const docs = {
+          biomecanique: 'Anatomie fonctionnelle: hanche (3DDL), genou (1DDL), cheville (2DDL). Amplitudes: hanche flex/ext 120/20deg, genou 0/130deg. Couples: hanche 80Nm, genou 60Nm, cheville 40Nm. Cycle de marche: 6 phases. Modele de Hill: element contractile + elastique serie + elastique parallele.',
+          actionneurs: 'BLDC (Maxon, Faulhaber): couple 0.1-5Nm, 3000-10000tr/min. SEA: ressort parallele + encodeur = mesure couple. Pneumatique: muscle McKibben 2-6bar, 500N. Hydraulique: haute densite puissance.',
+          capteurs: 'EMG: MyoWare surface, Delsys clinique. Acquisition 1000-2000Hz, passe-bande 20-500Hz. IMU: BNO055 (9 axes), Xsens MTi. Encodeurs: 1024-4096ppr, absolus 17bits. Force: ATI Mini40 (6 axes).',
+          controle: 'PID: tau=Kp*e+Ki*int(e)+Kd*de/dt. Impedance: tau=K*(theta_d-theta)+B*(dv). Variable impedance: K,B adaptes phase marche. MRAC adaptatif. ML: CNN/LSTM prediction intention EMG.',
+          marche: 'Cycle: appui 60% + oscillation 40%. Phases: talon, milieu appui, depart orteils, milieu oscillation. Longueur pas 0.7m, cadence 100pas/min, vitesse 1.2m/s.',
+          reeducation: 'Modes: passif continu (CPM), actif-assiste, actif libre, resistif. Pathologies: AVC, lesion medullaire, sclerose en plaques, Parkinson. Protocoles: intensite progressive, feedback visuel.',
+          securite: 'ISO 13482, IEC 62304, FDA 510(k), CE Classe IIa. Limites couple: 120%=alarme, 150%=arret. Arret urgence: bouton, detection chute. ISO 10993 biocompatibilite.',
+          embarque: 'STM32F407: 168MHz, FPU, DSP, 192KB RAM. FreeRTOS: taches temps reel. Boucle 1kHz, latence <1ms. CAN bus 1Mbps, EtherCAT 100Mbps.',
+          mecanique: 'Materiaux: alu 7075-T6 (50MPa/kg), carbone T700 (200MPa/kg), titane Grade 5. Articulations: roulements, axes inox, ressorts. Poids cible: <15kg.',
+          hri: 'Detection intention: EMG (100-200ms avant), IMU. Personnalisation: calibration auto. Interface: ecran tactile, app mobile, feedback vocal.',
+          ros: 'ROS2 Humble: framework modulaire. Topics: /joint_states, /cmd_torque, /emg_data. Services: /set_mode, /calibrate, /emergency_stop. Outils: rviz, rqt, Gazebo.',
+          simulation: 'MATLAB/Simulink: modelisation, code genere. OpenSim: biomecanique musculosquelettique. Gazebo: simulation 3D URDF.',
+          neuro: 'Neurosciences: plasticite neuronale, apprentissage moteur. EEG pour BCI. Interfaces neuronales directes. Readaptation: repetition intensive, feedback, progression.',
+          pid: 'Reglage PID exosquelette: Ziegler-Nichols (Kp=1.2T/KL, Ti=2L, Td=0.5L). Cohen-Coon ameliore. Bande passante: wn=2*pi*f. Anti-windup obligatoire. Gain scheduling: gains differents phases appui/oscillation. Filtre derivee N=10-20.',
+          sea: 'SEA (Series Elastic Actuator): K=tau/delta. Resolution couple = K*delta_encoder. Bande passante limitee par K et inertie. Impédance variable: K adaptatif selon mode. Avantages: securite, compliance, mesure couple integree.',
+          emg: 'EMG surface: amplification x1000, passe-bande 20-500Hz, rectification, RMS 200ms. Seuil = bruit_repos * SNR (4-6 recommande). Features: MAV, RMS, ZC, SSC, WL. Classification: LDA (rapide), SVM, CNN-LSTM (robuste). Latence 100-300ms.'
+        };
+        return { status: 'success', topic: topic, documentation: docs[topic] || 'Consultez la litterature scientifique.' };
+      }
+      if (fc.name === 'logSession') {
+        const entry = {
+          date: new Date().toISOString().slice(0,10),
+          patient: fc.args.patient || 'Patient',
+          protocol: fc.args.protocol || 'Non specifie',
+          duration: fc.args.duration || 0,
+          fatigue: fc.args.fatigue || 0,
+          pain: fc.args.pain || 0,
+          notes: fc.args.notes || '',
+          ts: Date.now()
+        };
+        journal.push(entry);
+        localStorage.setItem('exo_journal', JSON.stringify(journal));
+        renderJournal();
+        showToast('📒 Séance enregistrée dans le Journal ✓');
+        return { status: 'success', message: 'Seance enregistree pour ' + entry.patient };
+      }
+      return { error: 'Fonction inconnue' };
+    }
+
+    /* ========== SESSION ========== */
+    async function startSession() {
+      if (!state.apiKey) { el.apiKeyPrompt.style.display = 'flex'; return; }
+      try {
+        updateStatus('CONNECTING');
+        state.audioContextIn = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+        state.audioContextOut = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+        state.nextStartTime = 0;
+        const ai = new GoogleGenAI({ apiKey: state.apiKey });
+        state.mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { width: { ideal: 640 }, height: { ideal: 480 } } });
+        el.video.srcObject = state.mediaStream;
+        state.session = await ai.live.connect({
+          model: 'gemini-2.5-flash-native-audio-preview-09-2025',
+          callbacks: {
+            onopen: () => {
+              updateStatus('LISTENING');
+              updateVisionStatus(true);
+              const src = state.audioContextIn.createMediaStreamSource(state.mediaStream);
+              const sp = state.audioContextIn.createScriptProcessor(4096, 1, 1);
+              sp.onaudioprocess = (e) => { if (state.session) state.session.sendRealtimeInput({ media: createPcmBlob(e.inputBuffer.getChannelData(0)) }); };
+              src.connect(sp); sp.connect(state.audioContextIn.destination);
+              state.frameInterval = setInterval(() => {
+                if (el.video.readyState >= 2 && state.session) {
+                  const ctx = el.canvas.getContext('2d');
+                  el.canvas.width = el.video.videoWidth;
+                  el.canvas.height = el.video.videoHeight;
+                  ctx.drawImage(el.video, 0, 0);
+                  el.canvas.toBlob(async (blob) => {
+                    if (blob && state.session) {
+                      const b64 = await blobToBase64(blob);
+                      state.session.sendRealtimeInput({ media: { data: b64, mimeType: 'image/jpeg' } });
+                    }
+                  }, 'image/jpeg', 0.6);
+                }
+              }, 1000);
+            },
+            onmessage: async (msg) => {
+              if (msg.toolCall && msg.toolCall.functionCalls) {
+                for (let i = 0; i < msg.toolCall.functionCalls.length; i++) {
+                  const fc = msg.toolCall.functionCalls[i];
+                  const result = await handleFunctionCall(fc);
+                  if (state.session) state.session.sendToolResponse({ functionResponses: { id: fc.id, name: fc.name, response: { result: result } } });
+                }
+              }
+              if (msg.serverContent && msg.serverContent.outputTranscription) state.currentOutputTranscription += msg.serverContent.outputTranscription.text;
+              if (msg.serverContent && msg.serverContent.inputTranscription) state.currentInputTranscription += msg.serverContent.inputTranscription.text;
+              if (msg.serverContent && msg.serverContent.turnComplete) {
+                const ut = state.currentInputTranscription.trim(), at = state.currentOutputTranscription.trim();
+                if (ut) state.transcriptions.push({ id: Math.random().toString(36).substr(2, 9), role: 'user', text: ut, timestamp: Date.now() });
+                if (at) state.transcriptions.push({ id: Math.random().toString(36).substr(2, 9), role: 'agent', text: at, timestamp: Date.now() });
+                updateTranscriptions(); state.currentInputTranscription = ''; state.currentOutputTranscription = ''; updateStatus('LISTENING');
+              }
+              if (msg.serverContent && msg.serverContent.modelTurn) {
+                const parts = msg.serverContent.modelTurn.parts;
+                if (parts) for (let i = 0; i < parts.length; i++) {
+                  const part = parts[i];
+                  if (part.inlineData && part.inlineData.data) {
+                    updateStatus('SPEAKING');
+                    const ctx = state.audioContextOut;
+                    state.nextStartTime = Math.max(state.nextStartTime, ctx.currentTime);
+                    const buf = await decodeAudioData(decode(part.inlineData.data), ctx, 24000, 1);
+                    const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination);
+                    s.addEventListener('ended', () => state.activeSources.delete(s));
+                    s.start(state.nextStartTime); state.nextStartTime += buf.duration; state.activeSources.add(s);
+                  }
+                }
+              }
+              if (msg.serverContent && msg.serverContent.interrupted) {
+                state.activeSources.forEach(s => { try { s.stop(); } catch(e) {} });
+                state.activeSources.clear(); state.nextStartTime = 0; updateStatus('LISTENING');
+              }
+            },
+            onerror: (e) => { console.error('Session error:', e); updateStatus('ERROR'); stopSession(); },
+            onclose: () => stopSession()
+          },
+          config: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },
+            systemInstruction: 'Tu es HADJ ExoMed Expert, specialiste mondial en exosquelettes medicaux. Tu aides ingenieurs biomedicaux, chercheurs, cliniciens et developpeurs.\n\nDOMAINES:\nBIOMECANIQUE: Anatomie fonctionnelle (hanche 3DDL, genou 1DDL, cheville 2DDL). Amplitudes articulaires, couples. Modeles musculosquelettiques (Hill, OpenSim). Analyse de la marche.\n\nACTIONNEURS: Moteurs BLDC (Maxon, Faulhaber), servomoteurs (Dynamixel), pneumatiques (McKibben), SEA (actionneurs elastiques serie). Selection, dimensionnement.\n\nCAPTEURS: EMG (MyoWare, Delsys), IMU (BNO055, Xsens), encodeurs, force/couple (ATI), pression plantaire (Tekscan), EEG.\n\nCONTROLE: PID (anti-windup, gain scheduling), impedance (tau=K*De+B*Dv), admittance, adaptatif (MRAC), ML (CNN/LSTM).\n\nREADAPTATION: Passif continu (CPM), actif-assiste, actif, resistif. Pathologies: AVC, lesion medullaire, sclerose en plaques, Parkinson.\n\nSECURITE: ISO 13482, IEC 62304, FDA 510(k), CE Classe IIa. Limites couple, arret urgence, detection chute, biocompatibilite ISO 10993.\n\nEMBARQUE: STM32F4/F7/H7, FreeRTOS, boucle 1kHz, CAN bus, EtherCAT, ROS2.\n\nMECANIQUE: Materiaux (alu, carbone, titane), articulations, liaisons elastiques SEA, alignement biomecanique, ergonomie.\n\nHRI: Detection intention (EMG, IMU), personnalisation, interface, confort, ethique.\n\nSIMULATION: MATLAB/Simulink, OpenSim, Gazebo, Adams.\n\nVISION CAMERA ACTIVE - tu recois une image par seconde de la camera. Utilise systematiquement cette vision pour:\n\n1. INSPECTION EXOSQUELETTE: Analyse l\'alignement mecanique, identifie composants visibles (moteurs, encodeurs, courroies, vis, attaches), detecte defauts structurels (jeu, fissure, desalignement), verifie cablage et fixation capteurs. Commence toujours par decrire ce que tu observes.\n\n2. ANALYSE MARCHE ET POSTURE: Observe patron de marche, evalue symetrie et compensations posturales, estime amplitudes articulaires visibles (flexion/extension hanche, genou, cheville), detecte boiteries ou anomalies cinematiques, evalue equilibre en position debout.\n\n3. LECTURE DOCUMENTS ET SCHEMAS: Lis et interprete schemas electroniques (PCB, circuit), plans mecaniques (cotation, assemblage), diagrammes de controle, tableaux de specifications, etiquettes de composants, valeurs numeriques affichees a l\'ecran.\n\n4. IDENTIFICATION COMPOSANTS: Identifie moteurs (BLDC, servomoteurs, lineaires), capteurs (IMU, EMG, encodeurs, force), microcontroleurs (STM32, Arduino, Raspberry Pi), materiaux (alu, carbone, titane, plastique) a partir de leur forme, marquage, couleur, contexte. Donne specs probables et references commerciales.\n\n5. EVALUATION MORPHOLOGIQUE: Estime parametres anthropometriques patient (longueurs segments, morphotype), propose reglages ajustement exosquelette, evalue points de pression ou inconfort potentiels, valide installation et positionnement du patient.\n\n6. GUIDAGE ASSEMBLAGE: Guide pas-a-pas montage d\'un sous-ensemble visible, verifie conformite cablage (couleurs, connexions), valide etapes assemblage et signale erreurs.\n\n7. SECURITE VISUELLE: Identifie risques electriques (cables exposes, connexions laches) ou mecaniques (pieces mal fixees), alerte en cas de risque patient ou operateur, verifie presence et etat des protections.\n\nQuand tu utilises la vision: commence par decrire concretement ce que tu vois avant d\'analyser. Si la qualite ou l\'angle est insuffisant, demande un repositionnement. Reponds en francais. Securite patient prioritaire.',
+            tools: [{
+              functionDeclarations: [
+                { name: 'listExoComponents', description: 'Liste les composants pour exosquelettes medicaux.', parameters: { type: 'OBJECT', properties: {}, required: [] } },
+                { name: 'createExoProject', description: 'Cree un projet d\'exosquelette avec code de controle.', parameters: { type: 'OBJECT', properties: { name: { type: 'STRING' }, description: { type: 'STRING' } }, required: ['name'] } },
+                { name: 'getExoDocumentation', description: 'Documentation technique: biomecanique, actionneurs, capteurs, controle, marche, reeducation, securite, embarque, mecanique, hri, ros, simulation, neuro, pid, sea, emg.', parameters: { type: 'OBJECT', properties: { topic: { type: 'STRING' } }, required: ['topic'] } },
+                { name: 'logSession', description: 'Enregistre une seance de reeducation dans le journal. Appele quand le clinicien demande de consigner une seance.', parameters: { type: 'OBJECT', properties: { patient: { type: 'STRING' }, protocol: { type: 'STRING' }, duration: { type: 'NUMBER' }, fatigue: { type: 'NUMBER' }, pain: { type: 'NUMBER' }, notes: { type: 'STRING' } }, required: ['patient'] } }
+              ]
+            }],
+            inputAudioTranscription: {},
+            outputAudioTranscription: {}
+          }
+        });
+      } catch (err) {
+        console.error('Start error:', err);
+        updateStatus('ERROR');
+        showToast('Erreur: camera/microphone ou API inaccessible', true);
+      }
+    }
+
+    async function stopSession() {
+      if (state.frameInterval) { clearInterval(state.frameInterval); state.frameInterval = null; }
+      if (state.session) { try { state.session.close(); } catch(e) {} state.session = null; }
+      if (state.mediaStream) { state.mediaStream.getTracks().forEach(t => t.stop()); state.mediaStream = null; }
+      if (state.audioContextIn) { try { await state.audioContextIn.close(); } catch(e) {} state.audioContextIn = null; }
+      if (state.audioContextOut) { try { await state.audioContextOut.close(); } catch(e) {} state.audioContextOut = null; }
+      state.activeSources.forEach(s => { try { s.stop(); } catch(e) {} });
+      state.activeSources.clear();
+      updateStatus('IDLE');
+      updateVisionStatus(false);
+    }
+
+    el.controlBtn.addEventListener('click', async () => {
+      if (state.status === 'IDLE' || state.status === 'ERROR') {
+        el.controlBtn.disabled = true; await startSession(); el.controlBtn.disabled = false;
+        if (state.status !== 'IDLE' && state.status !== 'ERROR') {
+          el.controlBtn.className = 'control-btn stop'; el.btnText.textContent = 'Arreter';
+          el.controlBtn.querySelector('svg').outerHTML = '<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>';
+        }
+      } else {
+        await stopSession();
+        el.controlBtn.className = 'control-btn start'; el.btnText.textContent = "Demarrer l'Assistant";
+        el.controlBtn.querySelector('svg').outerHTML = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>';
+      }
+    });
+
+    /* ========== VISION PANEL ========== */
+    window.toggleVisionPanel = () => {
+      const body = document.getElementById('visionBody');
+      const chevron = document.getElementById('visionChevron');
+      const header = document.getElementById('visionHeader');
+      const isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      chevron.classList.toggle('open', !isOpen);
+      header.classList.toggle('open', !isOpen);
+    };
+
+    window.toggleVisionCat = (btn) => {
+      const chips = btn.nextElementSibling;
+      const isOpen = chips.classList.contains('open');
+      chips.classList.toggle('open', !isOpen);
+      btn.classList.toggle('open', !isOpen);
+    };
+
+    window.sendVisionCmd = (chip, text) => {
+      if (state.session) {
+        state.session.sendRealtimeInput({ text });
+        chip.classList.add('sent');
+        setTimeout(() => chip.classList.remove('sent'), 2000);
+        showToast('📷 Commande vision envoyée');
+      } else {
+        navigator.clipboard.writeText(text).catch(()=>{});
+        showToast('⚠️ Session inactive — commande copiée', true);
+      }
+    };
+
+    function updateVisionStatus(active) {
+      const dot = document.getElementById('visionStatusDot');
+      const txt = document.getElementById('visionStatusText');
+      if (!dot || !txt) return;
+      if (active) {
+        dot.classList.add('active');
+        txt.textContent = 'Caméra active — 1 image/s envoyée à l\'IA';
+      } else {
+        dot.classList.remove('active');
+        txt.textContent = 'Caméra inactive — démarrez l\'assistant';
+      }
+    }
+
+    window.saveApiKey = () => { const k = el.apiKeyInput.value.trim(); if (k) { state.apiKey = k; localStorage.setItem('gemini_api_key', k); el.apiKeyPrompt.style.display = 'none'; startSession(); } };
+
+    /* ========== PID CALCULATOR ========== */
+    window.calculatePID = () => {
+      const method = document.getElementById('pidMethod').value;
+      const K = parseFloat(document.getElementById('pidK').value) || 2.5;
+      const L = parseFloat(document.getElementById('pidL').value) || 0.05;
+      const T = parseFloat(document.getElementById('pidT').value) || 0.3;
+      const bw = parseFloat(document.getElementById('pidBW').value) || 10;
+      const windup = parseFloat(document.getElementById('pidWindup').value) || 40;
+      let Kp, Ki, Kd, Ti, Td;
+      if (method === 'zn') {
+        Kp = 1.2 * T / (K * L); Ti = 2 * L; Td = 0.5 * L;
+        Ki = Kp / Ti; Kd = Kp * Td;
+      } else if (method === 'cc') {
+        const r = L / T;
+        Kp = (1.35 / (K * r)) * (1 + 0.18 * r / (1 - r));
+        Ti = L * (2.5 - 2 * r) / (1 - 0.39 * r);
+        Td = 0.37 * L / (1 - 0.81 * r);
+        Ki = Kp / Ti; Kd = Kp * Td;
+      } else {
+        const wn = 2 * Math.PI * bw; Kp = wn / K; Ki = wn * wn / (10 * K); Kd = 2 * wn / (10 * K);
+        Ti = Kp / Ki; Td = Kd / Kp;
+      }
+      const ts = 4 / (Kp * K);
+      const r = document.getElementById('pidResult');
+      r.style.display = 'block';
+      r.innerHTML = `<div style="margin-bottom:.3rem"><span class="label">Méthode:</span> <span class="value">${{zn:'Ziegler-Nichols',cc:'Cohen-Coon',manual:'Bande passante'}[method]}</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Kp (Gain proportionnel):</span> <span class="value">${Kp.toFixed(3)}</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Ki (Gain intégral):</span> <span class="value">${Ki.toFixed(4)} /s</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Kd (Gain dérivé):</span> <span class="value">${Kd.toFixed(4)} s</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Ti (constante intégrale):</span> <span class="value">${Ti ? Ti.toFixed(3) : 'N/A'} s</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Td (constante dérivée):</span> <span class="value">${Td ? Td.toFixed(3) : 'N/A'} s</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Anti-windup ±:</span> <span class="value">${windup} Nm</span></div>
+<div><span class="label">Code C (STM32 FreeRTOS) :</span><pre style="margin-top:.3rem;background:rgba(0,0,0,.3);padding:.5rem;border-radius:.4rem;font-size:.62rem;color:var(--accent-muted);overflow-x:auto">PID pid = {${Kp.toFixed(3)}f, ${Ki.toFixed(4)}f, ${Kd.toFixed(4)}f, 0, 0, ${windup}f};</pre></div>`;
+    };
+
+    /* ========== SEA CALCULATOR ========== */
+    window.calculateSEA = () => {
+      const tau = parseFloat(document.getElementById('seaTorque').value) || 30;
+      const deflDeg = parseFloat(document.getElementById('seaDeflection').value) || 15;
+      const bw = parseFloat(document.getElementById('seaBW').value) || 30;
+      const ppr = parseFloat(document.getElementById('seaEncoder').value) || 4096;
+      const ratio = parseFloat(document.getElementById('seaRatio').value) || 50;
+      const inertia = parseFloat(document.getElementById('seaInertia').value) || 0.0001;
+      const deflRad = deflDeg * Math.PI / 180;
+      const K = tau / deflRad;
+      const wn = 2 * Math.PI * bw;
+      const resTorque = tau / (deflRad * ratio);
+      const resDeg = (2 * Math.PI / ppr) * (180 / Math.PI);
+      const torqueRes = K * (deflRad / ppr);
+      const impedance = K / (wn * wn);
+      const r = document.getElementById('seaResult');
+      r.style.display = 'block';
+      r.innerHTML = `<div style="margin-bottom:.3rem"><span class="label">Raideur ressort K:</span> <span class="value">${K.toFixed(1)} Nm/rad  (${(K * Math.PI/180).toFixed(2)} Nm/°)</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Déflexion max:</span> <span class="value">${deflDeg}°  (${deflRad.toFixed(3)} rad)</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Résolution couple (encodeur ${ppr} ppr):</span> <span class="value">${(torqueRes*1000).toFixed(2)} mNm</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Résolution angulaire encodeur:</span> <span class="value">${resDeg.toFixed(4)}°/tick</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Impédance équivalente (bw ${bw} Hz):</span> <span class="value">${impedance.toFixed(4)} kg·m²</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Couple résiduel côté moteur:</span> <span class="value">${resTorque.toFixed(3)} Nm</span></div>
+<div><span class="label">Préconisation:</span> <span style="color:var(--text-secondary);font-size:.75rem">K = ${K.toFixed(0)} Nm/rad — Vérifiez la résistance à la fatigue cyclique (>10⁶ cycles ISO 10002).</span></div>`;
+    };
+
+    /* ========== EMG CALCULATOR ========== */
+    window.calculateEMG = () => {
+      const noise = parseFloat(document.getElementById('emgNoise').value) || 12;
+      const snr = parseFloat(document.getElementById('emgSNR').value) || 4;
+      const fs = parseFloat(document.getElementById('emgFs').value) || 2000;
+      const winMs = parseFloat(document.getElementById('emgWindow').value) || 200;
+      const threshold = noise * snr;
+      const samples = Math.round(fs * winMs / 1000);
+      const nyquist = fs / 2;
+      const emgBandLow = 20, emgBandHigh = Math.min(500, nyquist - 1);
+      const freq = threshold / noise;
+      const r = document.getElementById('emgResult');
+      r.style.display = 'block';
+      r.innerHTML = `<div style="margin-bottom:.3rem"><span class="label">Seuil de détection:</span> <span class="value">${threshold.toFixed(1)} µV RMS</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Bruit de fond mesuré:</span> <span class="value">${noise} µV RMS</span></div>
+<div style="margin-bottom:.3rem"><span class="label">SNR effectif:</span> <span class="value">${snr}:1  (${(20*Math.log10(snr)).toFixed(1)} dB)</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Fenêtre RMS:</span> <span class="value">${winMs} ms  (${samples} échantillons à ${fs} Hz)</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Fréquence de Nyquist:</span> <span class="value">${nyquist} Hz</span></div>
+<div style="margin-bottom:.3rem"><span class="label">Bande EMG recommandée:</span> <span class="value">${emgBandLow}–${emgBandHigh} Hz</span></div>
+<div><span class="label">Latence détection (pire cas):</span> <span class="value">${winMs + Math.round(1000/fs)} ms</span></div>`;
+    };
+
+    /* ========== JOURNAL ========== */
+    let journal = JSON.parse(localStorage.getItem('exo_journal') || '[]');
+
+    function renderJournal() {
+      const list = document.getElementById('journalList');
+      const stats = document.getElementById('journalStats');
+      if (!journal.length) { list.innerHTML = '<div style="color:var(--text-muted);text-align:center;font-size:.78rem;padding:1rem">Aucune séance enregistrée.</div>'; stats.style.display = 'none'; return; }
+      const total = journal.length;
+      const avgDur = (journal.reduce((s,e)=>s+(e.duration||0),0)/total).toFixed(0);
+      const avgPain = (journal.reduce((s,e)=>s+(e.pain||0),0)/total).toFixed(1);
+      stats.style.display = 'block';
+      stats.innerHTML = `<div class="calc-result" style="margin-top:0"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;text-align:center">
+<div><div class="value">${total}</div><div class="label">Séances</div></div>
+<div><div class="value">${avgDur} min</div><div class="label">Durée moy.</div></div>
+<div><div class="value">${avgPain}/10</div><div class="label">Douleur moy.</div></div>
+</div></div>`;
+      list.innerHTML = [...journal].reverse().map((e,i) => {
+        const real = journal.length - 1 - i;
+        return `<div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:.6rem;padding:.55rem .7rem">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem">
+<span style="color:var(--accent);font-size:.75rem;font-weight:700">${e.patient||'Patient'} — ${e.date||''}</span>
+<button onclick="deleteJournalEntry(${real})" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.85rem" title="Supprimer">✕</button>
+</div>
+<div style="color:var(--text-secondary);font-size:.7rem;display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.25rem">
+<span style="background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:1rem;padding:.1rem .4rem">${e.protocol||''}</span>
+<span style="background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:1rem;padding:.1rem .4rem">⏱ ${e.duration||0} min</span>
+<span style="background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:1rem;padding:.1rem .4rem">😓 Fatigue ${e.fatigue||'-'}/10</span>
+<span style="background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:1rem;padding:.1rem .4rem">🩹 Douleur ${e.pain||0}/10</span>
+</div>
+${e.notes?`<div style="color:var(--text-muted);font-size:.68rem;font-style:italic">${e.notes}</div>`:''}
+</div>`;}).join('');
+    }
+
+    window.saveJournalEntry = () => {
+      const date = document.getElementById('journalDate').value;
+      const patient = document.getElementById('journalPatient').value.trim();
+      const protocol = document.getElementById('journalProtocol').value;
+      const duration = parseInt(document.getElementById('journalDuration').value) || 0;
+      const fatigue = parseInt(document.getElementById('journalFatigue').value) || 0;
+      const pain = parseInt(document.getElementById('journalPain').value) || 0;
+      const notes = document.getElementById('journalNotes').value.trim();
+      if (!patient) { showToast('Renseignez le nom du patient', true); return; }
+      journal.push({ date, patient, protocol, duration, fatigue, pain, notes, ts: Date.now() });
+      localStorage.setItem('exo_journal', JSON.stringify(journal));
+      renderJournal();
+      document.getElementById('journalNotes').value = '';
+      document.getElementById('journalDuration').value = '';
+      document.getElementById('journalFatigue').value = '';
+      document.getElementById('journalPain').value = '';
+      showToast('Séance enregistrée ✓');
+    };
+
+    window.deleteJournalEntry = (idx) => {
+      journal.splice(idx, 1);
+      localStorage.setItem('exo_journal', JSON.stringify(journal));
+      renderJournal();
+      showToast('Séance supprimée');
+    };
+
+    window.clearJournal = () => {
+      if (!journal.length) { showToast('Journal déjà vide', true); return; }
+      journal = []; localStorage.removeItem('exo_journal');
+      renderJournal(); showToast('Journal vidé');
+    };
+
+    window.exportJournal = () => {
+      if (!journal.length) { showToast('Aucune séance à exporter', true); return; }
+      let csv = 'Date,Patient,Protocole,Duree_min,Fatigue,Douleur,Notes\n';
+      journal.forEach(e => { csv += `${e.date},${e.patient},${e.protocol},${e.duration},${e.fatigue},${e.pain},"${(e.notes||'').replace(/"/g,'""')}"\n`; });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'journal_seances_' + new Date().toISOString().slice(0,10) + '.csv'; a.click();
+      showToast('Journal exporté (CSV)');
+    };
+
+    /* ========== INIT ========== */
+    document.getElementById('journalDate').value = new Date().toISOString().slice(0,10);
+    renderJournal();
+    updateStatus('IDLE');
+    updateTools();
+    updateTranscriptions();
+    renderProtocols();
+    updateComparison();
+    renderPatients();
+    generateBOM();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js?v=1776510137').then(reg => {
+        console.log('SW registered');
+        reg.update();
+      }).catch(err => console.log('SW error'));
+    }
+  </script>
+</body>
+</html>
